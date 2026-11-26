@@ -1,0 +1,17 @@
+{
+  "name": "apresentacao-mvb360",
+  "version": "1.0.0",
+  "description": "Landing Page e App Interativo de Apresentação de Serviços - MVB 360",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve ."
+  },
+  "keywords": [
+    "mvb360",
+    "apresentacao",
+    "servicos",
+    "tour-360",
+    "google-meu-negocio"
+  ],
+  "author": "MVB 360"
+}

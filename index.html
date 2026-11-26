@@ -1,0 +1,3634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MVB 360 | Apresentação Oficial de Serviços</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #030614;
+      --bg-mid: #0a133f;
+      --bg-card: rgba(10, 20, 58, 0.72);
+      --bg-card-hover: rgba(16, 34, 96, 0.88);
+      --border-subtle: rgba(64, 120, 255, 0.28);
+      --neon-blue: #00d4ff;
+      --neon-glow: rgba(0, 212, 255, 0.45);
+      --electric-blue: #2251ff;
+      --success: #00e676;
+      --warning: #fbbf24;
+      --text-main: #ffffff;
+      --text-muted: #8ea5d9;
+      --text-soft: #cbd8f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at 85% 10%, #18318a 0%, #0a133f 42%, #030614 90%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1120px;
+      background: linear-gradient(175deg, rgba(8, 15, 46, 0.94) 0%, rgba(13, 24, 73, 0.96) 100%);
+      border: 1px solid rgba(80, 130, 255, 0.35);
+      border-radius: 26px;
+      padding: 36px 28px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 36px rgba(22, 80, 255, 0.18);
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Glow decorativo de fundo */
+    .app-container::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Header / Hero */
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 28px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid rgba(80, 130, 255, 0.25);
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-logo-container {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .brand-disc {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: #020617;
+      border: 2.5px solid var(--neon-blue);
+      box-shadow: 0 0 25px rgba(0, 212, 255, 0.48), inset 0 0 15px rgba(0, 212, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-disc img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.24);
+    }
+
+    .brand-title h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #ffffff 0%, #82b1ff 50%, #00d4ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .brand-title p {
+      font-size: 0.92rem;
+      color: var(--neon-blue);
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .brand-contact-tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cfe0ff;
+      background: rgba(14, 30, 86, 0.8);
+      border: 1px solid rgba(80, 130, 255, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .contact-pill:hover {
+      border-color: var(--neon-blue);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .hero-subtitle {
+      max-width: 720px;
+      color: var(--text-soft);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .hero-subtitle strong {
+      color: var(--neon-blue);
+      font-weight: 700;
+    }
+
+    /* Barra de Busca e Filtros */
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--neon-blue);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(4, 10, 32, 0.82);
+      border: 1.5px solid rgba(64, 120, 255, 0.38);
+      color: #ffffff;
+      padding: 12px 18px 12px 44px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: #6d86bd;
+    }
+
+    .search-input:focus {
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 16px rgba(0, 212, 255, 0.25);
+    }
+
+    .services-counter {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--neon-blue);
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      padding: 8px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      background: rgba(8, 17, 52, 0.72);
+      border: 1px solid rgba(64, 120, 255, 0.35);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--neon-blue);
+      color: #ffffff;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(90deg, #00d4ff 0%, #2251ff 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(0, 212, 255, 0.35);
+    }
+
+    /* Grid de Serviços */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.08) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.24s ease;
+      pointer-events: none;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: var(--neon-blue);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(0, 212, 255, 0.22);
+    }
+
+    .service-card:hover::after {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .service-icon-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(0, 212, 255, 0.12);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--neon-blue);
+      flex-shrink: 0;
+    }
+
+    .cat-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #9dc0ff;
+      background: rgba(16, 36, 98, 0.9);
+      border: 1px solid rgba(80, 130, 255, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-align: right;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.38;
+      letter-spacing: 0.2px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid rgba(80, 130, 255, 0.18);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--neon-blue);
+    }
+
+    .card-footer .arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .service-card:hover .card-footer .arrow {
+      transform: translateX(4px);
+    }
+
+    .demo-ready-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .demo-ready-dot::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      background: rgba(6, 13, 40, 0.5);
+      border-radius: 16px;
+      border: 1px dashed rgba(80, 130, 255, 0.35);
+    }
+
+    /* Rodapé */
+    .footer-bar {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(80, 130, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-brand {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Relatório Demonstrativo (Análise de Perfil) */
+    .report-demo-wrapper {
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .report-confidential-bar {
+      background: #0f172a;
+      color: #38bdf8;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .report-page-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .report-page-tab {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .report-page-tab.active {
+      background: #0f172a;
+      color: #00d4ff;
+    }
+
+    .report-page {
+      display: none;
+    }
+
+    .report-page.active {
+      display: block;
+    }
+
+    .blur-redacted {
+      display: inline-block;
+      background: #cbd5e1;
+      color: #475569;
+      padding: 0 6px;
+      border-radius: 4px;
+      filter: blur(5px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .report-header-box {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .report-header-box h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .report-header-box .sub {
+      font-size: 0.82rem;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .report-score-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+      margin-bottom: 16px;
+    }
+
+    .report-section-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 14px 0 8px;
+    }
+
+    .report-text {
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .report-list {
+      padding-left: 18px;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .report-list li {
+      margin-bottom: 5px;
+    }
+
+    .heatmap-sim {
+      position: relative;
+      height: 190px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: linear-gradient(135deg, #d9f99d 0%, #bae6fd 45%, #e2e8f0 100%);
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+
+    .heatmap-zone-red {
+      position: absolute;
+      right: 18%;
+      top: 26%;
+      width: 120px;
+      height: 95px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.85) 0%, rgba(234, 88, 12, 0.55) 55%, rgba(34, 197, 94, 0.25) 85%, transparent 100%);
+    }
+
+    .heatmap-client-pin {
+      position: absolute;
+      left: 20%;
+      top: 38%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 2px solid #f97316;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+
+    .heatmap-client-logo-blur {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #1e293b;
+      filter: blur(4px);
+    }
+
+    .health-card {
+      border: 1px solid #e2e8f0;
+      border-left-width: 5px;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+
+    .health-card.good { border-left-color: #16a34a; }
+    .health-card.fair { border-left-color: #eab308; }
+    .health-card.poor { border-left-color: #dc2626; }
+
+    .health-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .health-card-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .health-pct {
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .good .health-pct { color: #16a34a; }
+    .fair .health-pct { color: #ca8a04; }
+    .poor .health-pct { color: #dc2626; }
+
+    .health-meter {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 8px;
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+
+    .health-meter span {
+      padding: 4px 0;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .good .health-meter .m-good { background: #16a34a; color: #ffffff; }
+    .fair .health-meter .m-fair { background: #eab308; color: #ffffff; }
+    .poor .health-meter .m-poor { background: #dc2626; color: #ffffff; }
+
+    .top10-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 6px 16px;
+      font-size: 0.76rem;
+      color: #334155;
+      margin-top: 8px;
+    }
+
+    /* Roteiro das 10 Fotos Essenciais */
+    .photos-roadmap-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .photos-ai-banner {
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #e0f2fe;
+    }
+
+    .photos-ai-banner strong {
+      color: var(--neon-blue);
+    }
+
+    .photo-step-card {
+      background: rgba(10, 22, 65, 0.78);
+      border: 1px solid rgba(80, 130, 255, 0.3);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .photo-step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #00d4ff 0%, #2251ff 100%);
+      color: #ffffff;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .photo-step-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .photo-step-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px 14px;
+      font-size: 0.78rem;
+      line-height: 1.48;
+      color: #cbd8f7;
+    }
+
+    .photo-step-cols span strong {
+      color: var(--neon-blue);
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 2px;
+    }
+
+    /* Roteiro dos 2 Vídeos */
+    .video-scripts-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .video-specs-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .spec-pill {
+      background: rgba(3, 8, 28, 0.85);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      color: #e0f2fe;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .video-example-card {
+      background: rgba(10, 22, 65, 0.78);
+      border: 1px solid rgba(80, 130, 255, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .video-example-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--neon-blue);
+      margin-bottom: 6px;
+    }
+
+    .video-example-meta {
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #cbd8f7;
+      margin-bottom: 12px;
+    }
+
+    .video-example-meta strong {
+      color: #ffffff;
+    }
+
+    .scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .scene-row {
+      background: rgba(4, 10, 32, 0.75);
+      border: 1px solid rgba(80, 130, 255, 0.22);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .scene-time {
+      background: rgba(0, 212, 255, 0.14);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      color: var(--neon-blue);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 6px;
+      border-radius: 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .scene-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px 14px;
+      font-size: 0.78rem;
+      line-height: 1.48;
+      color: #dce8ff;
+    }
+
+    .scene-details span strong {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #93c5fd;
+      margin-bottom: 2px;
+    }
+
+    .scene-quote {
+      color: #86efac;
+      font-style: italic;
+    }
+
+    /* Visualizador 360° Interativo */
+    .viewer-360-card {
+      background: rgba(4, 10, 32, 0.92);
+      border: 1.5px solid rgba(0, 212, 255, 0.45);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .viewer-360-stage {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #020617;
+      background-repeat: repeat-x;
+      background-size: auto 100%;
+      background-position: 0px center;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+      border: 1px solid rgba(80, 130, 255, 0.35);
+    }
+
+    .viewer-360-stage:active {
+      cursor: grabbing;
+    }
+
+    .viewer-360-overlay-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .viewer-360-pill {
+      background: rgba(2, 6, 23, 0.78);
+      border: 1px solid rgba(0, 212, 255, 0.5);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .viewer-360-spin-btn {
+      pointer-events: auto;
+      background: rgba(0, 212, 255, 0.9);
+      color: #020617;
+      border: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .viewer-360-thumbs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .viewer-360-thumb {
+      border: 2px solid rgba(80, 130, 255, 0.35);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #020617;
+      padding: 0;
+      position: relative;
+      transition: all 0.18s ease;
+    }
+
+    .viewer-360-thumb.active {
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.45);
+    }
+
+    .viewer-360-thumb img {
+      width: 100%;
+      height: 54px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .viewer-360-thumb span {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #cbd8f7;
+      padding: 3px 4px;
+      text-align: center;
+      background: rgba(4, 10, 32, 0.95);
+    }
+
+    /* Lente Olho de Peixe 360° Automática */
+    .fisheye-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .fisheye-lens {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      max-width: 100%;
+      border-radius: 50%;
+      border: 3px solid var(--neon-blue);
+      box-shadow: 0 0 32px rgba(0, 212, 255, 0.42), inset 0 0 42px 14px rgba(0, 0, 0, 0.82);
+      background-color: #020617;
+      background-repeat: repeat-x;
+      background-size: auto 122%;
+      background-position: 0px center;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+      transition: border-radius 0.3s ease, width 0.3s ease, height 0.3s ease;
+    }
+
+    .fisheye-lens.pano-mode {
+      width: 100%;
+      height: 270px;
+      border-radius: 12px;
+      background-size: auto 100%;
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.25);
+    }
+
+    .fisheye-lens:active {
+      cursor: grabbing;
+    }
+
+    .fisheye-glass-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 62%, rgba(0, 0, 0, 0.45) 100%);
+      pointer-events: none;
+    }
+
+    .fisheye-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* MODAL / ABA DE DETALHES DO SERVIÇO */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 18, 0.84);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: linear-gradient(170deg, #0b1644 0%, #050a22 100%);
+      border: 1.5px solid rgba(0, 212, 255, 0.48);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75), 0 0 40px rgba(0, 212, 255, 0.2);
+      position: relative;
+      animation: modalSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalSlideUp {
+      from { transform: translateY(18px) scale(0.98); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal-panel::-webkit-scrollbar {
+      width: 8px;
+    }
+    .modal-panel::-webkit-scrollbar-thumb {
+      background: rgba(0, 212, 255, 0.35);
+      border-radius: 999px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(80, 130, 255, 0.25);
+      margin-bottom: 20px;
+    }
+
+    .modal-title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .modal-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(0, 212, 255, 0.14);
+      border: 1.5px solid var(--neon-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--neon-blue);
+      flex-shrink: 0;
+    }
+
+    .modal-category {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--neon-blue);
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .modal-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(80, 130, 255, 0.4);
+      background: rgba(8, 17, 52, 0.85);
+      color: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      border-color: var(--neon-blue);
+      background: rgba(0, 212, 255, 0.2);
+    }
+
+    .detail-block {
+      background: rgba(6, 14, 42, 0.68);
+      border: 1px solid rgba(64, 120, 255, 0.25);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .detail-block h3 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--neon-blue);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .detail-purpose {
+      font-size: 0.96rem;
+      line-height: 1.68;
+      color: #e2ecff;
+      font-weight: 400;
+    }
+
+    .benefits-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .benefits-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: #cfe0ff;
+      line-height: 1.45;
+      background: rgba(12, 26, 74, 0.55);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(80, 130, 255, 0.2);
+    }
+
+    .benefits-list li .check {
+      color: var(--success);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Botão de Demonstração */
+    .modal-actions-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 18px 0 12px;
+    }
+
+    .btn-demo-primary {
+      flex: 1;
+      min-width: 230px;
+      background: linear-gradient(90deg, #00d4ff 0%, #2251ff 100%);
+      border: none;
+      color: #ffffff;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 212, 255, 0.35);
+      transition: all 0.22s ease;
+    }
+
+    .btn-demo-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 212, 255, 0.5);
+    }
+
+    .btn-whatsapp-cta {
+      background: rgba(0, 230, 118, 0.14);
+      border: 1.5px solid var(--success);
+      color: var(--success);
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-whatsapp-cta:hover {
+      background: var(--success);
+      color: #03150c;
+    }
+
+    /* Área Expansível da Demonstração */
+    .demo-stage {
+      display: none;
+      margin-top: 16px;
+      background: rgba(3, 8, 28, 0.9);
+      border: 1.5px solid var(--neon-blue);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: inset 0 0 24px rgba(0, 212, 255, 0.12);
+    }
+
+    .demo-stage.visible {
+      display: block;
+      animation: modalSlideUp 0.22s ease;
+    }
+
+    .demo-stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #030820;
+      background: var(--neon-blue);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .demo-description {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #dce8ff;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+
+    .demo-media-frame {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(80, 130, 255, 0.35);
+      background: #020512;
+      margin-bottom: 14px;
+    }
+
+    .demo-media-frame iframe {
+      width: 100%;
+      height: 360px;
+      border: 0;
+      display: block;
+    }
+
+    .demo-media-frame img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .demo-placeholder-box {
+      padding: 26px 20px;
+      text-align: center;
+      border: 1.5px dashed rgba(0, 212, 255, 0.4);
+      border-radius: 12px;
+      background: rgba(10, 22, 65, 0.45);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .demo-external-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 212, 255, 0.14);
+      border: 1px solid var(--neon-blue);
+      color: var(--neon-blue);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .demo-external-btn:hover {
+      background: var(--neon-blue);
+      color: #020617;
+    }
+
+    /* Painel de Edição Inline (Modo Editor) */
+    .editor-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(12, 28, 72, 0.78);
+      border: 1.5px solid var(--warning);
+    }
+
+    .editor-panel.visible {
+      display: block;
+    }
+
+    .editor-panel h4 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--warning);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #b5cbff;
+      margin-bottom: 5px;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      background: rgba(3, 8, 28, 0.9);
+      border: 1px solid rgba(80, 130, 255, 0.45);
+      color: #ffffff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .form-field textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--neon-blue);
+    }
+
+    .editor-save-row {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+
+    .btn-save-edit {
+      background: var(--success);
+      color: #03150c;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Navegação Anterior / Próximo no Modal */
+    .modal-nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(80, 130, 255, 0.22);
+      gap: 10px;
+    }
+
+    .nav-service-btn {
+      background: rgba(10, 22, 65, 0.8);
+      border: 1px solid rgba(80, 130, 255, 0.35);
+      color: #cfe0ff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-service-btn:hover {
+      border-color: var(--neon-blue);
+      color: #ffffff;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: linear-gradient(90deg, #00d4ff, #2251ff);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .app-container {
+        padding: 22px 16px;
+        border-radius: 20px;
+      }
+      .brand-title h1 {
+        font-size: 1.55rem;
+      }
+      .modal-panel {
+        padding: 20px 16px;
+      }
+      .modal-title {
+        font-size: 1.12rem;
+      }
+      .demo-media-frame iframe {
+        height: 230px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-container">
+    <!-- CABEÇALHO -->
+    <header class="header">
+      <div class="brand-logo-container">
+        <div class="brand-disc">
+          <img id="mainLogoImg" src="logo.jpg" alt="Logo Oficial MVB 360" onerror="setLogoFallback(this)">
+        </div>
+        <div class="brand-title">
+          <h1>MVB 360</h1>
+          <p>Portfólio &amp; Apresentação de Serviços</p>
+          <div class="brand-contact-tags">
+            <a class="contact-pill" href="https://wa.me/5541992378497" target="_blank" rel="noopener">
+              📞 (41) 99237-8497
+            </a>
+            <a class="contact-pill" href="https://instagram.com/mvb.360" target="_blank" rel="noopener">
+              📸 @mvb.360
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p class="hero-subtitle">
+        Conheça em detalhes cada solução que oferecemos para posicionar sua empresa no topo do Google e encantar seus clientes.
+        <strong>Clique em qualquer serviço abaixo</strong> para entender para que serve e ver uma demonstração prática.
+      </p>
+    </header>
+
+    <!-- BUSCA E FILTROS -->
+    <section class="controls-bar" aria-label="Filtros de serviços">
+      <div class="search-row">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Buscar serviço (ex: drone, tour 360, site, perfil...)" oninput="renderGrid()">
+        </div>
+        <div class="services-counter" id="servicesCounter">16 Serviços</div>
+      </div>
+
+      <div class="filter-tabs" id="filterTabs">
+        <button type="button" class="filter-btn active" data-cat="all" onclick="setCategory('all', this)">Todos os Serviços</button>
+        <button type="button" class="filter-btn" data-cat="gmn" onclick="setCategory('gmn', this)">Google &amp; Presença</button>
+        <button type="button" class="filter-btn" data-cat="360" onclick="setCategory('360', this)">Fotos &amp; Tour 360°</button>
+        <button type="button" class="filter-btn" data-cat="video" onclick="setCategory('video', this)">Vídeos &amp; Drone</button>
+        <button type="button" class="filter-btn" data-cat="ia" onclick="setCategory('ia', this)">I.A. &amp; Engajamento</button>
+      </div>
+    </section>
+
+    <!-- GRID DE SERVIÇOS (SEM VALORES) -->
+    <section class="services-grid" id="servicesGrid" aria-label="Lista de serviços"></section>
+
+    <!-- RODAPÉ -->
+    <footer class="footer-bar">
+      <div class="footer-brand">
+        MVB 360 • Soluções Digitais, Tours Virtuais 360° e Posicionamento no Google
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL / ABA DE DETALHES DO SERVIÇO -->
+  <div class="modal-overlay" id="serviceModal" onclick="handleOverlayClick(event)">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-icon" id="modalIcon"></div>
+          <div>
+            <div class="modal-category" id="modalCategory"></div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal()" aria-label="Fechar">✕</button>
+      </div>
+
+      <!-- PARA QUE SERVE -->
+      <div class="detail-block">
+        <h3>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          Para que serve este serviço?
+        </h3>
+        <p class="detail-purpose" id="modalPurpose"></p>
+        <ul class="benefits-list" id="modalBenefits"></ul>
+      </div>
+
+      <!-- BOTÕES DE AÇÃO -->
+      <div class="modal-actions-row">
+        <button type="button" class="btn-demo-primary" id="demoActionBtn" onclick="toggleDemoStage()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span id="demoBtnLabel">Demonstrar Serviço</span>
+        </button>
+        <a class="btn-whatsapp-cta" id="whatsappCtaBtn" href="#" target="_blank" rel="noopener">
+          💬 Quero saber mais no WhatsApp
+        </a>
+      </div>
+
+      <!-- ÁREA DA DEMONSTRAÇÃO (ABERTA AO CLICAR NO BOTÃO) -->
+      <div class="demo-stage" id="demoStage">
+        <div class="demo-stage-header">
+          <span class="demo-badge" id="demoBadgeType">Demonstração</span>
+        </div>
+        <div class="demo-description" id="demoDescription"></div>
+        <div id="demoMediaContainer"></div>
+      </div>
+
+      <!-- NAVEGAÇÃO ANTERIOR / PRÓXIMO -->
+      <div class="modal-nav-footer">
+        <button type="button" class="nav-service-btn" onclick="navigateModal(-1)">← Serviço Anterior</button>
+        <button type="button" class="nav-service-btn" onclick="navigateModal(1)">Próximo Serviço →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    const ICONS = {
+      analytics: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 21H3V3"/><path d="M7 14l4-4 4 4 6-6"/></svg>',
+      edit: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+      camera: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+      video: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>',
+      globe360: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="10" ry="4"/><line x1="12" y1="2" x2="12" y2="22"/></svg>',
+      drone: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="7.5" y1="7.5" x2="16.5" y2="16.5"/><line x1="16.5" y1="7.5" x2="7.5" y2="16.5"/></svg>',
+      web: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+      server: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>',
+      spark: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>'
+    };
+
+    const defaultServices = [
+      {
+        id: 'srv_1',
+        name: 'ANALISE DE PERFIL',
+        category: 'gmn',
+        categoryLabel: 'Google & Presença',
+        icon: 'analytics',
+        purpose: 'Fazemos um diagnóstico completo e estratégico do seu Perfil da Empresa no Google (Google Meu Negócio), identificando erros ocultos, oportunidades de palavras-chave e pontos que impedem sua empresa de aparecer nas primeiras posições das buscas locais.',
+        benefits: [
+          'Mapeamento de falhas que derrubam seu ranqueamento no Google Maps',
+          'Comparativo com os principais concorrentes da sua região',
+          'Plano de ação claro com melhorias imediatas de visibilidade'
+        ],
+        demoBtnLabel: 'Demonstrar Análise de Perfil',
+        demoType: 'report',
+        demoUrl: 'report-example',
+        demoText: 'Veja abaixo um exemplo real do Relatório Diagnóstico de Presença Digital (Health Check SEO Local) entregue pela MVB 360. O nome, logotipo e contatos do cliente foram borrados por confidencialidade.'
+      },
+      {
+        id: 'srv_2',
+        name: 'EDIÇÕES DO PERFIL COMPLETO GMN',
+        category: 'gmn',
+        categoryLabel: 'Google & Presença',
+        icon: 'edit',
+        purpose: 'Estruturamos, criamos e otimizamos 100% do seu Perfil no Google Meu Negócio diretamente na conta do próprio cliente — garantindo total propriedade, segurança, consistência e maior engajamento orgânico. Além disso, realizamos o gerenciamento contínuo do perfil por 1 ano para manter os resultados e gerar cada vez mais confiança.',
+        benefits: [
+          'Criado ou editado diretamente na conta do próprio cliente (total segurança e garantia)',
+          'Mais consistência, autoridade e confiança para quem pesquisa sua empresa no Google',
+          'Gerenciamento completo do perfil por 1 ano para manter o engajamento em alta',
+          'Categorias, palavras-chave de SEO local, serviços, horários e atributos otimizados'
+        ],
+        demoBtnLabel: 'Demonstrar Perfil Otimizado',
+        demoType: 'link',
+        demoUrl: 'https://share.google/0oRa3g2KUsU3yFsbe',
+        demoLinkLabel: 'Abrir Perfil Criado no Google',
+        demoText: 'Este é um exemplo real de perfil criado do zero usando a conta direta do próprio cliente para gerar melhor engajamento.\n\nTrabalhamos dessa forma para oferecer maior garantia, consistência e segurança — gerando mais confiança no Google e acompanhando o gerenciamento do perfil por 1 ano.'
+      },
+      {
+        id: 'srv_3',
+        name: '10 FOTOS NO PERFIL',
+        category: 'gmn',
+        categoryLabel: 'Google & Presença',
+        icon: 'camera',
+        purpose: 'Produzimos e publicamos 10 fotografias profissionais pensadas especificamente para o Google e redes locais — valorizando fachada, ambiente interno, equipe e diferenciais — gerando confiança imediata antes mesmo do cliente entrar em contato.',
+        benefits: [
+          'Primeira impressão profissional e de alta credibilidade no Google',
+          'Fotos geolocalizadas e otimizadas para engajamento no perfil',
+          'Aumento comprovado na taxa de cliques e solicitações de rota'
+        ],
+        demoBtnLabel: 'Demonstrar Roteiro das 10 Fotos',
+        demoType: 'photos-roadmap',
+        demoUrl: 'photos-roadmap',
+        demoText: 'Cada foto é planejada estrategicamente unindo Direção Fotográfica + SEO Visual para que o algoritmo do Google entenda e recomende o seu negócio.'
+      },
+      {
+        id: 'srv_4',
+        name: '2 VÍDEOS 20 SEGUNDOS CADA',
+        category: 'video',
+        categoryLabel: 'Vídeos & Drone',
+        icon: 'video',
+        purpose: 'Criamos 2 vídeos curtos e dinâmicos de 20 segundos cada, ideais para prender a atenção rápida no Perfil do Google, Reels, Shorts e Status do WhatsApp, mostrando o melhor do seu espaço ou serviço em poucos segundos.',
+        benefits: [
+          'Formato ágil que retém a atenção do cliente nos primeiros segundos',
+          'Perfeito para Google Meu Negócio, Instagram Reels e WhatsApp',
+          'Edição moderna com ritmo profissional e foco em conversão'
+        ],
+        demoBtnLabel: 'Demonstrar Roteiros dos 2 Vídeos',
+        demoType: 'videos-scripts',
+        demoUrl: 'videos-scripts',
+        demoText: 'Para ter alto desempenho no Perfil da Empresa no Google, os vídeos são diretos, mostram a realidade do espaço e respeitam todos os padrões técnicos da plataforma.'
+      },
+      {
+        id: 'srv_5',
+        name: '5 FOTOS 360 INTERNO',
+        category: '360',
+        categoryLabel: 'Fotos & Tour 360°',
+        icon: 'globe360',
+        purpose: 'Capturamos 5 fotografias esféricas em 360° dos ambientes internos do seu negócio, permitindo que o cliente olhe em todas as direções (teto, chão e laterais) e sinta como é estar dentro da sua empresa antes mesmo de visitar.',
+        benefits: [
+          'Transparência total que elimina dúvidas e gera confiança imediata',
+          'Destaque visual diferenciado no Google Street View e Google Maps',
+          'Ideal para clínicas, lojas, restaurantes, academias e escritórios'
+        ],
+        demoBtnLabel: 'Demonstrar 5 Fotos 360° Internas',
+        demoType: 'internal-360',
+        demoUrl: 'internal-360',
+        demoText: 'Ter pelo menos 5 fotos 360° internas vinculadas ao Perfil da Empresa no Google muda completamente a experiência do visitante: em vez de ver apenas uma foto estática, o cliente explora o ambiente por dentro e ganha confiança antes mesmo de visitar.'
+      },
+      {
+        id: 'srv_6',
+        name: '1 A 3 FOTOS 360 EXTERNAS',
+        category: '360',
+        categoryLabel: 'Fotos & Tour 360°',
+        icon: 'globe360',
+        purpose: 'Registramos de 1 a 3 fotos 360° da fachada, estacionamento e arredores externos, facilitando para o cliente reconhecer exatamente onde sua empresa fica e como chegar sem dificuldade.',
+        benefits: [
+          'Facilita a localização visual da fachada e acesso ao local',
+          'Valoriza o ponto comercial e transmite solidez para novos clientes',
+          'Integração direta com a experiência do Google Maps'
+        ],
+        demoBtnLabel: 'Demonstrar 1 a 3 Fotos 360° Externas',
+        demoType: 'external-360',
+        demoUrl: 'external-360',
+        demoText: 'Ter de 1 a 3 fotos 360° externas vinculadas ao Perfil da Empresa no Google resolve um dos maiores gargalos da presença digital: depender da imagem desatualizada ou mal enquadrada do carro do Street View. Essa cobertura funciona como uma vitrine digital interativa da rua até a porta de entrada.'
+      },
+      {
+        id: 'srv_7',
+        name: 'FAKE DRONE',
+        category: 'video',
+        categoryLabel: 'Vídeos & Drone',
+        icon: 'drone',
+        purpose: 'Produzimos um efeito visual de sobrevoo e aproximação cinematográfica ("Fake Drone") usando técnicas avançadas de captura e edição, criando impacto aéreo mesmo em locais onde o voo de drone convencional não é permitido.',
+        benefits: [
+          'Visual impactante de cinema sem depender de autorização de voo',
+          'Funciona perfeitamente em áreas internas, shoppings ou zonas restritas',
+          'Diferencia sua marca com movimentos suaves e modernos'
+        ],
+        demoBtnLabel: 'Demonstrar Efeito Fake Drone',
+        demoType: 'fake-drone',
+        demoUrl: 'assets/videos/fake-drone.mp4',
+        demoText: 'O efeito Fake Drone consiste em capturar uma panorâmica 360° elevada (3 a 5 metros de altura, com bastão invisível estendido) ou gerar uma visão aérea simulada — entregando o impacto visual de um voo baixo de drone sem depender de autorização ANAC/DECEA e funcionando inclusive em áreas internas ou ruas estreitas.'
+      },
+      {
+        id: 'srv_8',
+        name: 'VIDEO AÉREO DRONE',
+        category: 'video',
+        categoryLabel: 'Vídeos & Drone',
+        icon: 'drone',
+        purpose: 'Capturamos imagens aéreas reais em alta definição com drone profissional, revelando a dimensão do seu empreendimento, fachada, localização privilegiada e entorno com máxima imponência.',
+        benefits: [
+          'Valoriza imóveis, empresas grandes, eventos, áreas rurais e fachadas',
+          'Eleva imediatamente a percepção de autoridade e porte da marca',
+          'Tomadas aéreas estáveis e editadas para redes sociais e site'
+        ],
+        demoBtnLabel: 'Demonstrar Vídeo Aéreo Drone',
+        demoType: 'drone-aerial',
+        demoUrl: 'https://maps.app.goo.gl/MiT4U4fCyky4uLbi6',
+        demoText: 'Publicar um vídeo aéreo com drone diretamente no Perfil da Empresa no Google eleva imediatamente a percepção de porte, credibilidade e profissionalismo, situando o cliente no bairro, vias de acesso, estacionamento e dimensão real da estrutura.'
+      },
+      {
+        id: 'srv_9',
+        name: 'VIDEO INSTITUCIONAL 40SEG',
+        category: 'video',
+        categoryLabel: 'Vídeos & Drone',
+        icon: 'video',
+        purpose: 'Um vídeo completo de 40 segundos apresentando a essência da sua empresa: quem vocês são, o ambiente, os diferenciais e a chamada para ação — perfeito para fixar no perfil, enviar no WhatsApp e usar em anúncios.',
+        benefits: [
+          'Apresentação completa da empresa em menos de 1 minuto',
+          'Ideal para tráfego pago, site institucional e atendimento no WhatsApp',
+          'Combina imagens de impacto com narrativa clara e profissional'
+        ],
+        demoBtnLabel: 'Demonstrar Vídeo Institucional 40s',
+        demoType: 'institutional-video',
+        demoUrl: 'assets/videos/video-institucional.mp4',
+        demoText: 'Um vídeo institucional de 40 segundos apresenta a história visual completa do negócio — fachada, equipe em ação, atendimento e diferenciais — gerando conexão humana e autoridade comercial.'
+      },
+      {
+        id: 'srv_10',
+        name: 'SITE INSTITUCIONAL',
+        category: 'gmn',
+        categoryLabel: 'Google & Presença',
+        icon: 'web',
+        purpose: 'Desenvolvemos um site institucional moderno, rápido e responsivo (adaptado para celular e computador) que funciona como a vitrine oficial da sua empresa na internet, integrado ao WhatsApp e ao Google.',
+        benefits: [
+          'Autoridade digital 24h por dia com design profissional',
+          'Integrado ao Google Meu Negócio para fortalecer o ranqueamento',
+          'Botões diretos para WhatsApp, localização e apresentação de serviços'
+        ],
+        demoBtnLabel: 'Demonstrar Site Institucional',
+        demoType: 'website-demo',
+        demoUrl: 'https://clean-car-lavajato.vercel.app/',
+        demoText: 'Vincular um site institucional ou Landing Page ao Perfil da Empresa no Google fecha o funil de conversão da busca local: enquanto a ficha do Google atrai e convence visualmente, a página externa dá controle total sobre ofertas, portfólio, catálogos e captura direta de contatos.'
+      },
+      {
+        id: 'srv_11',
+        name: 'HOSPEDAGEM ANUAL',
+        category: 'gmn',
+        categoryLabel: 'Google & Presença',
+        icon: 'server',
+        purpose: 'Garantimos que o seu site fique no ar o ano inteiro com estabilidade, certificado de segurança (HTTPS/cadeado), velocidade de carregamento e suporte técnico contínuo sem dor de cabeça.',
+        benefits: [
+          'Site rápido, seguro (SSL ativo) e disponível 24/7',
+          'Zero preocupação técnica com servidor, renovações ou quedas',
+          'Infraestrutura confiável para receber visitantes do Google e anúncios'
+        ],
+        demoBtnLabel: 'Demonstrar Infraestrutura & Suporte',
+        demoType: 'hosting-annual',
+        demoUrl: 'hosting-annual',
+        demoText: 'A Hospedagem Anual cobre toda a infraestrutura própria que o Google Maps nativo não oferece sozinho: servidor do Site/Landing Page, certificado SSL, Tour Virtual Personalizado (White-Label), backup na nuvem e suporte contínuo durante os 12 meses.'
+      },
+      {
+        id: 'srv_12',
+        name: 'FOTOS DE PROFISSIONAIS 10 FOTOS',
+        category: 'video',
+        categoryLabel: 'Vídeos & Drone',
+        icon: 'camera',
+        purpose: 'Sessão de 10 fotos profissionais focadas em você e na sua equipe em ação, transmitindo simpatia, competência e humanização — porque pessoas se conectam e compram de pessoas.',
+        benefits: [
+          'Humaniza sua marca e gera conexão imediata com o cliente',
+          'Retratos corporativos e fotos de bastidores para site, Google e Instagram',
+          'Direção leve para deixar a equipe natural e confiante nas fotos'
+        ],
+        demoBtnLabel: 'Demonstrar Fotos Profissionais',
+        demoType: 'pro-photos',
+        demoUrl: 'pro-photos',
+        demoText: 'Publicar 10 fotos profissionais no Perfil da Empresa no Google transforma a apresentação da marca: um ensaio bem iluminado e enquadrado cria confiança imediata e aumenta a taxa de cliques na Pesquisa Google e no Google Maps.'
+      },
+      {
+        id: 'srv_13',
+        name: 'VIDEO INTERATIVO COM 360',
+        category: '360',
+        categoryLabel: 'Fotos & Tour 360°',
+        icon: 'globe360',
+        purpose: 'Unimos o dinamismo do vídeo com a imersão da tecnologia 360°, criando uma experiência audiovisual envolvente em que o espectador sente que está percorrendo cada detalhe do seu espaço.',
+        benefits: [
+          'Alto poder de retenção e compartilhamento nas redes sociais',
+          'Mostra profundidade e movimento que fotos comuns não alcançam',
+          'Diferencial tecnológico que posiciona sua marca à frente da concorrência'
+        ],
+        demoBtnLabel: 'Demonstrar Vídeo Interativo 360°',
+        demoType: 'video-360',
+        demoUrl: 'video-360',
+        demoText: 'O vídeo interativo em 360° (onde o usuário arrasta a tela enquanto o vídeo roda) tem uma particularidade importante no ecossistema Google: a ficha do Maps aceita fotos 360° e vídeos 2D até 30s, por isso aplicamos 3 estratégias oficiais para entregar a experiência completa.'
+      },
+      {
+        id: 'srv_14',
+        name: 'TOUR VIRTUAL INTERATIVO',
+        category: '360',
+        categoryLabel: 'Fotos & Tour 360°',
+        icon: 'globe360',
+        purpose: 'Construímos um Tour Virtual completo onde o cliente caminha pelos ambientes da sua empresa com cliques interativos, pontos de informação, logo personalizada e navegação fluida direto do celular ou computador.',
+        benefits: [
+          'Experiência imersiva 24 horas: o cliente visita seu espaço de onde estiver',
+          'Navegação interativa entre cômodos, salas, vitrines e áreas externas',
+          'Pode ser incorporado no site, enviado por link no WhatsApp e publicado no Google'
+        ],
+        demoBtnLabel: 'Demonstrar Tour Virtual 360°',
+        demoType: 'tour-360',
+        demoUrl: 'https://mvb360.github.io/barracoes_ipa_lages/',
+        demoText: 'Navegue ao vivo pelo Tour Virtual Interativo 360°! O cliente caminha livremente pelos ambientes, visualiza cada detalhe com setas interativas e sente a experiência real do espaço direto do celular ou computador.'
+      },
+      {
+        id: 'srv_15',
+        name: '10 VÍDEOS DE 8 SEGUNDOS COM I.A. PARA PUBLICIDADE',
+        category: 'ia',
+        categoryLabel: 'I.A. & Engajamento',
+        icon: 'spark',
+        purpose: 'Criamos uma série de 10 criativos curtos de 8 segundos produzidos com Inteligência Artificial, pensados para campanhas de publicidade, anúncios pagos e redes sociais — com estética futurista, alta taxa de clique e variedade de roteiros.',
+        benefits: [
+          '10 peças publicitárias prontas para testar e escalar anúncios',
+          'Visual altamente chamativo gerado com tecnologia de I.A. de ponta',
+          'Ideal para Reels, TikTok, Shorts e campanhas de tráfego pago'
+        ],
+        demoBtnLabel: 'Demonstrar 10 Vídeos de 8s com I.A.',
+        demoType: 'ai-videos-8s',
+        demoUrl: 'ai-videos-8s',
+        demoText: 'A produção de 10 vídeos curtos de 8 segundos gerados/animados com Inteligência Artificial (a partir das próprias fotos reais do estabelecimento) encaixa-se com precisão nas regras técnicas do Google, funcionando como pílulas visuais de alto impacto na galeria e nas atualizações da ficha.'
+      },
+      {
+        id: 'srv_16',
+        name: 'UMA HORA DE FOTOS 360° DE INTERATIVIDADE COM OS CLIENTES PARA ENGAJAMENTO NAS REDES SOCIAIS',
+        category: 'ia',
+        categoryLabel: 'I.A. & Engajamento',
+        icon: 'spark',
+        purpose: 'Levamos a experiência interativa 360° presencialmente por 1 hora para o seu negócio ou evento, gerando fotos e conteúdos divertidos com seus clientes para movimentar o Instagram, gerar marcações orgânicas e atrair público novo.',
+        benefits: [
+          'Experiência memorável que transforma clientes em divulgadores da sua marca',
+          'Explosão de marcações, stories e engajamento orgânico nas redes sociais',
+          'Perfeito para inaugurações, datas comemorativas, feiras e ações promocionais'
+        ],
+        demoBtnLabel: 'Demonstrar Ação 360° com Clientes',
+        demoType: 'event-360',
+        demoUrl: 'assets/360/evento-360-olho-de-peixe.jpg',
+        demoText: 'Realizar uma sessão de 1 hora de fotos 360° com interatividade ao vivo junto aos clientes transforma a captação técnica em um evento de marketing presencial e digital, alimentando Google Maps e Redes Sociais.'
+      }
+    ];
+
+    let servicesData = defaultServices;
+    let currentCategory = 'all';
+    let activeServiceId = null;
+
+    function setLogoFallback(imgElem) {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 180;
+        c.height = 180;
+        const ctx = c.getContext('2d');
+        const grad = ctx.createRadialGradient(90, 90, 10, 90, 90, 90);
+        grad.addColorStop(0, '#0f256e');
+        grad.addColorStop(1, '#020617');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 180, 180);
+
+        ctx.strokeStyle = '#00d4ff';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(90, 90, 76, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 34px Montserrat, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('MVB', 90, 76);
+
+        ctx.fillStyle = '#00d4ff';
+        ctx.font = '800 24px Rajdhani, sans-serif';
+        ctx.fillText('360°', 90, 112);
+
+        imgElem.src = c.toDataURL('image/png');
+      } catch (e) {
+        console.warn(e);
+      }
+    }
+
+    function getFilteredServices() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      return servicesData.filter(s => {
+        const matchCat = currentCategory === 'all' || s.category === currentCategory;
+        const matchText = !q || s.name.toLowerCase().includes(q) || s.categoryLabel.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('servicesGrid');
+      const counter = document.getElementById('servicesCounter');
+      const list = getFilteredServices();
+
+      counter.textContent = `${list.length} ${list.length === 1 ? 'Serviço' : 'Serviços'}`;
+
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty-state">Nenhum serviço encontrado para essa busca. Tente outro termo ou limpe o filtro.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(s => {
+        const hasCustomDemo = Boolean(s.demoUrl && s.demoUrl.trim());
+        return `
+          <article class="service-card" onclick="openServiceModal('${s.id}')" tabindex="0" onkeydown="if(event.key==='Enter')openServiceModal('${s.id}')">
+            <div>
+              <div class="card-top">
+                <div class="service-icon-wrap">${ICONS[s.icon] || ICONS.spark}</div>
+                <span class="cat-tag">${s.categoryLabel}</span>
+              </div>
+              <h2 class="card-title" style="margin-top:14px;">${s.name}</h2>
+            </div>
+            <div class="card-footer">
+              <span>Ver para que serve &amp; demonstrar</span>
+              <span style="display:flex;align-items:center;gap:8px;">
+                ${hasCustomDemo ? '<span class="demo-ready-dot">Demo</span>' : ''}
+                <span class="arrow">→</span>
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openServiceModal(id) {
+      const srv = servicesData.find(s => s.id === id);
+      if (!srv) return;
+      activeServiceId = id;
+
+      document.getElementById('modalIcon').innerHTML = ICONS[srv.icon] || ICONS.spark;
+      document.getElementById('modalCategory').textContent = srv.categoryLabel;
+      document.getElementById('modalTitle').textContent = srv.name;
+      document.getElementById('modalPurpose').textContent = srv.purpose;
+
+      const benefitsEl = document.getElementById('modalBenefits');
+      benefitsEl.innerHTML = (srv.benefits || []).map(b => `
+        <li><span class="check">✓</span><span>${b}</span></li>
+      `).join('');
+
+      document.getElementById('demoBtnLabel').textContent = srv.demoBtnLabel || 'Demonstrar Serviço';
+
+      const msg = encodeURIComponent(`Olá! Vi a apresentação da MVB 360 e gostaria de saber mais sobre o serviço: *${srv.name}*`);
+      document.getElementById('whatsappCtaBtn').href = `https://wa.me/5541992378497?text=${msg}`;
+
+      // Reset estado da aba de demonstração
+      const demoStage = document.getElementById('demoStage');
+      demoStage.classList.remove('visible');
+      renderDemoContent(srv);
+
+      document.getElementById('serviceModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      if (viewer360SpinTimer) {
+        clearInterval(viewer360SpinTimer);
+        viewer360SpinTimer = null;
+      }
+      document.querySelectorAll('#demoMediaContainer video').forEach(v => {
+        try { v.pause(); } catch (e) {}
+      });
+      document.getElementById('serviceModal').classList.remove('open');
+      document.body.style.overflow = '';
+      activeServiceId = null;
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target.id === 'serviceModal') {
+        closeModal();
+      }
+    }
+
+    function navigateModal(dir) {
+      const list = getFilteredServices();
+      if (!list.length || !activeServiceId) return;
+      const idx = list.findIndex(s => s.id === activeServiceId);
+      const nextIdx = (idx + dir + list.length) % list.length;
+      openServiceModal(list[nextIdx].id);
+    }
+
+    function toggleDemoStage() {
+      const stage = document.getElementById('demoStage');
+      stage.classList.toggle('visible');
+      if (stage.classList.contains('visible')) {
+        stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function toYouTubeEmbed(url) {
+      try {
+        const u = new URL(url);
+        if (u.hostname.includes('youtu.be')) {
+          return `https://www.youtube.com/embed/${u.pathname.slice(1)}`;
+        }
+        if (u.hostname.includes('youtube.com')) {
+          const v = u.searchParams.get('v');
+          if (v) return `https://www.youtube.com/embed/${v}`;
+          if (u.pathname.includes('/shorts/')) {
+            return `https://www.youtube.com/embed/${u.pathname.split('/shorts/')[1]}`;
+          }
+        }
+        if (u.hostname.includes('vimeo.com')) {
+          const id = u.pathname.replace('/', '');
+          return `https://player.vimeo.com/video/${id}`;
+        }
+      } catch (e) {}
+      return url;
+    }
+
+    function renderDemoContent(srv) {
+      const badge = document.getElementById('demoBadgeType');
+      const desc = document.getElementById('demoDescription');
+      const media = document.getElementById('demoMediaContainer');
+
+      const typeLabels = {
+        text: 'Demonstração Guiada',
+        report: 'Relatório Diagnóstico Exemplo',
+        'photos-roadmap': 'Roteiro das 10 Fotos Essenciais',
+        'videos-scripts': 'Roteiros Práticos de Vídeo (Google)',
+        'internal-360': 'Experiência 360° Interna no Google',
+        'external-360': 'Experiência 360° Externa no Google',
+        'fake-drone': 'Demonstração Fake Drone',
+        'drone-aerial': 'Vídeo Aéreo com Drone no Google',
+        'institutional-video': 'Vídeo Institucional 40 Segundos',
+        'website-demo': 'Site Institucional & Landing Page',
+        'hosting-annual': 'Infraestrutura & Hospedagem Anual',
+        'pro-photos': '10 Fotos Profissionais no Google',
+        'video-360': 'Vídeo Interativo 360° no Ecossistema Google',
+        'tour-360': 'Tour Virtual Interativo 360° Ao Vivo',
+        'ai-videos-8s': '10 Vídeos de 8s com I.A. (Image-to-Video)',
+        'event-360': 'Sessão 1h Interativa 360° (Olho de Peixe)',
+        video: 'Vídeo Demonstrativo',
+        iframe: 'Experiência Interativa',
+        image: 'Exemplo Visual',
+        link: 'Link de Demonstração'
+      };
+      badge.textContent = typeLabels[srv.demoType] || 'Demonstração';
+      desc.textContent = srv.demoText || '';
+
+      if (srv.demoType === 'report') {
+        media.innerHTML = renderProfileAnalysisReport();
+        return;
+      }
+
+      if (srv.demoType === 'photos-roadmap') {
+        media.innerHTML = renderPhotosRoadmap();
+        return;
+      }
+
+      if (srv.demoType === 'videos-scripts') {
+        media.innerHTML = renderVideosScripts();
+        return;
+      }
+
+      if (srv.demoType === 'internal-360') {
+        media.innerHTML = renderInternal360Demo();
+        init360Viewer();
+        return;
+      }
+
+      if (srv.demoType === 'external-360') {
+        media.innerHTML = renderExternal360Demo();
+        init360Viewer();
+        return;
+      }
+
+      if (srv.demoType === 'fake-drone') {
+        media.innerHTML = renderFakeDroneDemo();
+        return;
+      }
+
+      if (srv.demoType === 'drone-aerial') {
+        media.innerHTML = renderDroneAerialDemo();
+        return;
+      }
+
+      if (srv.demoType === 'institutional-video') {
+        media.innerHTML = renderInstitutionalVideoDemo();
+        return;
+      }
+
+      if (srv.demoType === 'website-demo') {
+        media.innerHTML = renderWebsiteDemo();
+        return;
+      }
+
+      if (srv.demoType === 'hosting-annual') {
+        media.innerHTML = renderHostingAnnualDemo();
+        return;
+      }
+
+      if (srv.demoType === 'pro-photos') {
+        media.innerHTML = renderProPhotosDemo();
+        return;
+      }
+
+      if (srv.demoType === 'video-360') {
+        media.innerHTML = renderVideo360Demo();
+        return;
+      }
+
+      if (srv.demoType === 'tour-360') {
+        media.innerHTML = renderTour360Demo();
+        return;
+      }
+
+      if (srv.demoType === 'ai-videos-8s') {
+        media.innerHTML = renderAiVideos8sDemo();
+        return;
+      }
+
+      if (srv.demoType === 'event-360') {
+        media.innerHTML = renderEvent360Demo();
+        initFisheye360Auto();
+        return;
+      }
+
+      const url = (srv.demoUrl || '').trim();
+      if (!url) {
+        media.innerHTML = `
+          <div class="demo-placeholder-box">
+            <strong>Demonstração em preparação</strong><br>
+            Em breve adicionaremos aqui um exemplo prático deste serviço.
+          </div>
+        `;
+        return;
+      }
+
+      if (srv.demoType === 'video') {
+        const embedUrl = toYouTubeEmbed(url);
+        media.innerHTML = `
+          <div class="demo-media-frame">
+            <iframe src="${embedUrl}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        `;
+      } else if (srv.demoType === 'iframe') {
+        media.innerHTML = `
+          <div class="demo-media-frame">
+            <iframe src="${url}" allowfullscreen></iframe>
+          </div>
+          <a class="demo-external-btn" href="${url}" target="_blank" rel="noopener">↗ Abrir em tela cheia</a>
+        `;
+      } else if (srv.demoType === 'image') {
+        media.innerHTML = `
+          <div class="demo-media-frame">
+            <img src="${url}" alt="Demonstração ${srv.name}">
+          </div>
+        `;
+      } else {
+        const linkLabel = srv.demoLinkLabel || 'Abrir Demonstração';
+        media.innerHTML = `
+          <a class="demo-external-btn" href="${url}" target="_blank" rel="noopener">↗ ${linkLabel}</a>
+        `;
+      }
+    }
+
+    function switchReportPage(pageNum, btn) {
+      document.querySelectorAll('.report-page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.report-page-tab').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(`report-page-${pageNum}`);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function renderProfileAnalysisReport() {
+      const redactedName = '<span class="blur-redacted">Empresa Confidencial</span>';
+      const redactedShort = '<span class="blur-redacted">Cliente</span>';
+      const redactedPhone = '<span class="blur-redacted">(00) 0000-0000</span>';
+
+      return `
+        <div class="report-demo-wrapper">
+          <div class="report-confidential-bar">
+            <span>🔒 Exemplo Real Anonimizado (5 Páginas)</span>
+            <span>Dados do cliente borrados</span>
+          </div>
+
+          <div class="report-page-tabs">
+            <button type="button" class="report-page-tab active" onclick="switchReportPage(1, this)">Pág. 1 • Score &amp; Mapa</button>
+            <button type="button" class="report-page-tab" onclick="switchReportPage(2, this)">Pág. 2 • Reputação &amp; Plano</button>
+            <button type="button" class="report-page-tab" onclick="switchReportPage(3, this)">Pág. 3 • Checklist (1)</button>
+            <button type="button" class="report-page-tab" onclick="switchReportPage(4, this)">Pág. 4 • Pontos Críticos</button>
+            <button type="button" class="report-page-tab" onclick="switchReportPage(5, this)">Pág. 5 • Google Posts</button>
+          </div>
+
+          <!-- PÁGINA 1 -->
+          <div class="report-page active" id="report-page-1">
+            <div class="report-header-box">
+              <h4>Relatório Diagnóstico de Presença Digital</h4>
+              <div class="sub">Health Check SEO Local - ${redactedName} desde 1986</div>
+              <div style="font-size:0.68rem;color:#64748b;margin-top:4px;font-weight:600;">
+                ANÁLISE GERADA VIA FONTES DE DADOS E SOFTWARES PERSONALIZADOS PARA ESPECIALISTAS EM SEO LOCAL (GOOGLE MEU NEGÓCIO)
+              </div>
+            </div>
+
+            <div class="report-score-card">
+              <div style="font-size:0.86rem;font-weight:800;color:#0f172a;margin-bottom:8px;">Score Geral de Saúde do Perfil: 68/100</div>
+              <svg width="180" height="105" viewBox="0 0 180 105" style="display:block;margin:0 auto;">
+                <path d="M 20 90 A 70 70 0 0 1 60 27" fill="none" stroke="#ef4444" stroke-width="14" stroke-linecap="butt"/>
+                <path d="M 62 26 A 70 70 0 0 1 118 26" fill="none" stroke="#eab308" stroke-width="14" stroke-linecap="butt"/>
+                <path d="M 120 27 A 70 70 0 0 1 160 90" fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="butt"/>
+                <line x1="90" y1="90" x2="128" y2="42" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="90" cy="90" r="6" fill="#0f172a"/>
+                <text x="90" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">68</text>
+              </svg>
+              <div style="font-size:0.78rem;color:#334155;">Status atual: <strong>Razoável/Bom</strong></div>
+            </div>
+
+            <div class="report-section-title">1. Visão Geral do Perfil</div>
+            <p class="report-text"><strong>Status de Operação:</strong> Ativo, com operação focada exclusivamente no horário de almoço.</p>
+
+            <div class="heatmap-sim">
+              <div class="heatmap-zone-red" title="Alta concentração de concorrentes"></div>
+              <div class="heatmap-client-pin">
+                <div class="heatmap-client-logo-blur"></div>
+                <div>
+                  <div style="font-size:0.68rem;font-weight:800;color:#0f172a;">${redactedName}</div>
+                  <div style="font-size:0.58rem;color:#ea580c;font-weight:700;">Marcador do Cliente</div>
+                </div>
+              </div>
+              <div style="position:absolute;bottom:8px;right:10px;font-size:0.65rem;font-weight:700;color:#1e293b;background:rgba(255,255,255,0.8);padding:2px 7px;border-radius:6px;">
+                Zona vermelha: alta densidade de concorrentes
+              </div>
+            </div>
+            <p class="report-text" style="font-size:0.74rem;color:#475569;">
+              <strong>Figura 1:</strong> Mapa de calor de densidade e SEO Local. A área em <strong>vermelho</strong> indica a alta concentração de concorrentes e pesquisas no centro da cidade. O marcador <strong>laranja</strong> aponta o ${redactedShort}, situado em uma zona de menor calor de buscas orgânicas naturais.
+            </p>
+          </div>
+
+          <!-- PÁGINA 2 -->
+          <div class="report-page" id="report-page-2">
+            <div class="report-section-title" style="margin-top:0;">2. Desempenho de Reputação (Reviews)</div>
+            <p class="report-text"><strong>Nota Média:</strong> 4.6 / 5.0 &nbsp;|&nbsp; <strong>Volume de Avaliações:</strong> 929 avaliações (alta relevância e autoridade regional).</p>
+            <p class="report-text"><strong>Análise de Sentimento:</strong> Feedback majoritariamente positivo, destacando qualidade dos cortes de carne no grill, atendimento da equipe e vista panorâmica.</p>
+            <p class="report-text"><strong>Diagnóstico:</strong> O perfil já atua como gerador massivo de prova social, demonstrando operação consistente e madura.</p>
+
+            <div class="report-section-title">3. Completude das Informações Básicas e Atributos</div>
+            <ul class="report-list">
+              <li><strong>Horários:</strong> Configurados corretamente (Seg-Sex: 11:30 às 13:30 | Sáb-Dom: 11:30 às 14:00).</li>
+              <li><strong>Contatos:</strong> Telefone fixo ${redactedPhone} presente e reservas via WhatsApp ativado.</li>
+              <li><strong>Acessibilidade &amp; Público:</strong> Otimizado para cadeirantes, fraldário e cadeiras infantis.</li>
+              <li><strong>Oferta Gastronômica:</strong> Sistema de buffet/rodízio, bar de saladas amplo e serviço de bar.</li>
+              <li><strong>Diferenciais:</strong> Empresa administrada por mulheres, salas privativas, Wi-Fi gratuito e estacionamento farto.</li>
+            </ul>
+
+            <div class="report-section-title">4. Plano de Ação e Oportunidades de Otimização</div>
+            <ul class="report-list">
+              <li><strong>Tour Virtual 360º:</strong> Mapear o espaço com fotos esféricas destacando a vista panorâmica e aumentando a retenção.</li>
+              <li><strong>Palavras-Chave nos Reviews:</strong> Inserir termos locais estrategicamente nas respostas às avaliações.</li>
+              <li><strong>Google Posts:</strong> Manter atualizações semanais ativas com fotos profissionais de pratos e cortes.</li>
+              <li><strong>Menu Digital:</strong> Estruturar visualmente os valores e opções na aba "Cardápio".</li>
+            </ul>
+
+            <div class="report-section-title">5. Top 10 Negócios por Avaliações (Mesmo Segmento)</div>
+            <div class="top10-grid">
+              <div>1. Concorrente Regional A</div>
+              <div><strong>6. ${redactedName} (929 av.)</strong></div>
+              <div>2. Concorrente Regional B</div>
+              <div>7. Concorrente Regional G</div>
+              <div>3. Concorrente Regional C</div>
+              <div>8. Concorrente Regional H</div>
+              <div>4. Concorrente Regional D</div>
+              <div>9. Concorrente Regional I</div>
+              <div>5. Concorrente Regional E</div>
+              <div>10. Concorrente Regional J</div>
+            </div>
+          </div>
+
+          <!-- PÁGINA 3 -->
+          <div class="report-page" id="report-page-3">
+            <div class="health-card good">
+              <div class="health-card-top"><span class="health-card-title">Avaliações - Média de Avaliações</span><span class="health-pct">100%</span></div>
+              <p class="report-text">A média de avaliações do ${redactedShort} é excelente (4.6/5.0).</p>
+              <div class="health-meter"><span>Fraco</span><span>Razoável</span><span class="m-good">Bom</span></div>
+            </div>
+            <div class="health-card good">
+              <div class="health-card-top"><span class="health-card-title">Nome do Negócio e Telefone</span><span class="health-pct">100%</span></div>
+              <p class="report-text">Nome real com quantidade adequada de caracteres e telefone configurado corretamente.</p>
+              <div class="health-meter"><span>Fraco</span><span>Razoável</span><span class="m-good">Bom</span></div>
+            </div>
+            <div class="health-card good">
+              <div class="health-card-top"><span class="health-card-title">Quantidade de Mídia e Avaliações</span><span class="health-pct">100%</span></div>
+              <p class="report-text">Possui fotos suficientes publicadas pelo proprietário e volume excelente de avaliações.</p>
+              <div class="health-meter"><span>Fraco</span><span>Razoável</span><span class="m-good">Bom</span></div>
+            </div>
+            <div class="health-card good">
+              <div class="health-card-top"><span class="health-card-title">Horário de Funcionamento e Descrição</span><span class="health-pct">100%</span></div>
+              <p class="report-text">Horários configurados e descrição existente (recomendação: expandir palavras-chave locais).</p>
+              <div class="health-meter"><span>Fraco</span><span>Razoável</span><span class="m-good">Bom</span></div>
+            </div>
+            <div class="health-card fair">
+              <div class="health-card-top"><span class="health-card-title">Perguntas e Respostas (Q&amp;A)</span><span class="health-pct">50%</span></div>
+              <p class="report-text">Ainda não existem perguntas feitas ou criadas estrategicamente pelo proprietário.</p>
+              <div class="health-meter"><span>Fraco</span><span class="m-fair">Razoável</span><span>Bom</span></div>
+            </div>
+            <div class="health-card poor">
+              <div class="health-card-top"><span class="health-card-title">Atenção: Avaliações Sem Resposta</span><span class="health-pct">0%</span></div>
+              <p class="report-text">O perfil falha em responder às avaliações mais recentes dos clientes.</p>
+              <div class="health-meter"><span class="m-poor">Fraco</span><span>Razoável</span><span>Bom</span></div>
+            </div>
+          </div>
+
+          <!-- PÁGINA 4 -->
+          <div class="report-page" id="report-page-4">
+            <div class="health-card poor">
+              <div class="health-card-top"><span class="health-card-title">Mídia - Vídeos</span><span class="health-pct">0%</span></div>
+              <p class="report-text">Não existem vídeos para o negócio. Quantidade mínima recomendada: 3.</p>
+              <div class="health-meter"><span class="m-poor">Fraco</span><span>Razoável</span><span>Bom</span></div>
+            </div>
+            <div class="health-card poor">
+              <div class="health-card-top"><span class="health-card-title">Website</span><span class="health-pct">0%</span></div>
+              <p class="report-text">URL do website não definido (o perfil depende apenas de redes sociais).</p>
+              <div class="health-meter"><span class="m-poor">Fraco</span><span>Razoável</span><span>Bom</span></div>
+            </div>
+            <div class="health-card poor">
+              <div class="health-card-top"><span class="health-card-title">Tour Virtual e Fotos 360º</span><span class="health-pct">0%</span></div>
+              <p class="report-text">Nenhuma foto 360º ou integração com o Google Street View Indoor foi publicada.</p>
+              <div class="health-meter"><span class="m-poor">Fraco</span><span>Razoável</span><span>Bom</span></div>
+            </div>
+            <div class="health-card fair">
+              <div class="health-card-top"><span class="health-card-title">Fotos e Vídeos Oficiais do Proprietário</span><span class="health-pct">50%</span></div>
+              <p class="report-text">O perfil sobrevive majoritariamente do conteúdo de terceiros. Faltam vídeos autorais e atualizações frequentes.</p>
+              <div class="health-meter"><span>Fraco</span><span class="m-fair">Razoável</span><span>Bom</span></div>
+            </div>
+            <div class="health-card fair">
+              <div class="health-card-top"><span class="health-card-title">Estratégia de Palavras-Chave (SEO Local)</span><span class="health-pct">50%</span></div>
+              <p class="report-text">O negócio não explora termos essenciais de busca na descrição, postagens e respostas.</p>
+              <div class="health-meter"><span>Fraco</span><span class="m-fair">Razoável</span><span>Bom</span></div>
+            </div>
+          </div>
+
+          <!-- PÁGINA 5 -->
+          <div class="report-page" id="report-page-5">
+            <div class="health-card poor">
+              <div class="health-card-top"><span class="health-card-title">Informações em Atualizações (Google Posts)</span><span class="health-pct">0%</span></div>
+              <p class="report-text">Postagens semanais, ofertas ou comunicados funcionam como uma rede social no Google, mostrando que o negócio está ativo. O perfil encontra-se estático em relação a novidades.</p>
+              <div class="health-meter"><span class="m-poor">Fraco</span><span>Razoável</span><span>Bom</span></div>
+            </div>
+            <p class="report-text" style="margin-top:12px;color:#475569;font-size:0.75rem;">
+              Relatório Health Check - ${redactedName} • Página 5 de 5
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPhotosRoadmap() {
+      const steps = [
+        {
+          n: '1',
+          cat: 'Logotipo',
+          dir: 'Arte vetorial centralizada em fundo sólido ou limpo (proporção 1:1, 720×720 px).',
+          seo: 'Identidade visual imediata nos resultados do Google Maps e nas respostas às avaliações.'
+        },
+        {
+          n: '2',
+          cat: 'Foto de Capa',
+          dir: 'Plano aberto horizontal (16:9) do melhor ângulo do ambiente principal iluminado, sem texto sobreposto.',
+          seo: 'Primeira impressão visual; define a percepção de qualidade e padrão de preço do local.'
+        },
+        {
+          n: '3',
+          cat: 'Exterior (Dia)',
+          dir: 'Fachada frontal ampla pegando a placa com o nome do negócio, a calçada e referências da rua.',
+          seo: 'Ajuda o cliente a reconhecer o local ao chegar e valida o endereço físico para o algoritmo.'
+        },
+        {
+          n: '4',
+          cat: 'Exterior (Ângulo Lateral / Estacionamento)',
+          dir: 'Enquadramento mostrando o acesso, vagas de estacionamento ou rampa de acessibilidade.',
+          seo: 'Elimina objeções práticas antes da visita (onde parar o carro, facilidade de acesso).'
+        },
+        {
+          n: '5',
+          cat: 'Interior (Recepção)',
+          dir: 'Grande-angular nivelada (sem distorção vertical), luz natural equilibrada e ambiente organizado.',
+          seo: 'Transmite conforto, limpeza e profissionalismo logo na entrada.'
+        },
+        {
+          n: '6',
+          cat: 'Interior (Área de Atendimento)',
+          dir: 'Detalhe da sala principal, consultório ou salão pronto para uso, destacando equipamentos modernos.',
+          seo: 'Demonstra infraestrutura técnica e gera autoridade antes mesmo da consulta.'
+        },
+        {
+          n: '7',
+          cat: 'Equipe (Retrato Institucional)',
+          dir: 'Sócios ou equipe uniformizada, sorrindo com postura natural e fundo levemente desfocado.',
+          seo: 'Humaniza a marca e reduz a ansiedade do cliente no primeiro contato presencial.'
+        },
+        {
+          n: '8',
+          cat: 'No Trabalho (Ação)',
+          dir: 'Profissional executando um atendimento ou operando equipamento (sem posar para a câmera).',
+          seo: 'Prova visual de expertise; a IA do Google identifica objetos e ferramentas do nicho.'
+        },
+        {
+          n: '9',
+          cat: 'Produto / Serviço em Destaque',
+          dir: 'Foto macro ou de estúdio com iluminação dirigida do principal produto ou resultado entregue.',
+          seo: 'Aumenta a taxa de cliques (CTR) para buscas específicas de produtos ou procedimentos.'
+        },
+        {
+          n: '10',
+          cat: 'Foto 360°',
+          dir: 'Panorâmica esférica conectando a entrada aos ambientes internos principais.',
+          seo: 'Aumenta drasticamente o tempo de permanência no perfil, sinalizando alta relevância ao Google.'
+        }
+      ];
+
+      return `
+        <div class="photos-roadmap-box">
+          <div class="photos-ai-banner">
+            <strong>Por que esse roteiro funciona?</strong> O algoritmo de visão computacional do Google analisa os elementos visuais das fotos para confirmar o que o negócio oferece e validar a localização.
+          </div>
+          ${steps.map(st => `
+            <div class="photo-step-card">
+              <div class="photo-step-num">${st.n}</div>
+              <div>
+                <div class="photo-step-title">${st.cat}</div>
+                <div class="photo-step-cols">
+                  <span><strong>Direção Fotográfica e Enquadramento</strong>${st.dir}</span>
+                  <span><strong>Objetivo de SEO e Conversão</strong>${st.seo}</span>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderVideosScripts() {
+      const examples = [
+        {
+          title: 'Exemplo 1: Tour Rápido pela Fachada e Experiência Interna',
+          ideal: 'Cafeterias, restaurantes, clínicas, salões de beleza, academias e lojas de varejo.',
+          goal: 'Quebrar objeções de quem está pesquisando no Maps, mostrando que o lugar é fácil de achar, limpo e acolhedor.',
+          scenes: [
+            {
+              time: '0s – 5s',
+              what: 'Fachada externa: Comece gravando da calçada mostrando a placa da loja e a entrada principal.',
+              audio: '"Olha como é fácil encontrar a [Nome da Empresa] aqui no [Nome do Bairro]!"'
+            },
+            {
+              time: '5s – 13s',
+              what: 'Entrada e recepção: Caminhe entrando pela porta e mostre o ambiente principal, iluminação e organização.',
+              audio: '"Ambiente climatizado, estacionamento na frente e espaço pronto para receber você."'
+            },
+            {
+              time: '13s – 22s',
+              what: 'Equipe em ação: Mostre rapidamente um atendente sorrindo no balcão ou preparando algo real do dia a dia.',
+              audio: '"Atendimento rápido e personalizado de segunda a sábado."'
+            },
+            {
+              time: '22s – 28s',
+              what: 'Chamada para ação: Foque no detalhe principal (ex: vitrine cheia ou mesa posta) e encerre.',
+              audio: '"Clique em \'Rotas\' aqui no perfil e venha nos visitar hoje!"'
+            }
+          ]
+        },
+        {
+          title: 'Exemplo 2: Demonstração de Produto ou "Antes e Depois"',
+          ideal: 'Oficinas, estética automotiva, barbearias, pet shops, confeitarias e lojas de móveis/decoração.',
+          goal: 'Mostrar prova visual da qualidade do trabalho para quem está comparando opções no Google.',
+          scenes: [
+            {
+              time: '0s – 4s',
+              what: 'Gancho visual (Resultado): Comece já mostrando o produto pronto ou o resultado final impecável em close.',
+              audio: '"Veja o resultado desse [Nome do Serviço/Produto] que acabou de sair aqui!"'
+            },
+            {
+              time: '4s – 14s',
+              what: 'O processo / bastidores: Corte para 2 tomadas rápidas da execução (ex: aplicação do produto, montagem ou finalização).',
+              audio: '"Usamos [diferencial técnico/ingrediente] para garantir acabamento e durabilidade."'
+            },
+            {
+              time: '14s – 22s',
+              what: 'Detalhes de qualidade: Aproxime a câmera para evidenciar textura, brilho, embalagem ou funcionamento.',
+              audio: '"Cada detalhe é revisado pela nossa equipe antes da entrega."'
+            },
+            {
+              time: '22s – 27s',
+              what: 'Oferta ou agendamento: Mostre a bancada ou o espaço de atendimento com o horário de funcionamento.',
+              audio: '"Quer agendar o seu horário? Toque em \'Ligar\' ou acesse nosso site no perfil."'
+            }
+          ]
+        }
+      ];
+
+      return `
+        <div class="video-scripts-box">
+          <div class="photos-ai-banner">
+            <strong>Padrão Técnico Oficial do Google:</strong> Vídeos objetivos que respeitam os limites da plataforma para aprovação e entrega máxima.
+            <div class="video-specs-pills">
+              <span class="spec-pill">⏱️ Até 30s de duração</span>
+              <span class="spec-pill">📦 Máximo 75 MB</span>
+              <span class="spec-pill">🎥 Resolução mín. 720p</span>
+            </div>
+          </div>
+
+          ${examples.map(ex => `
+            <div class="video-example-card">
+              <div class="video-example-title">${ex.title}</div>
+              <div class="video-example-meta">
+                <div><strong>Ideal para:</strong> ${ex.ideal}</div>
+                <div><strong>Objetivo:</strong> ${ex.goal}</div>
+              </div>
+              <div class="scene-list">
+                ${ex.scenes.map(sc => `
+                  <div class="scene-row">
+                    <div class="scene-time">${sc.time}</div>
+                    <div class="scene-details">
+                      <span><strong>Cena (O que gravar)</strong>${sc.what}</span>
+                      <span><strong>Áudio / Texto na Tela (Legenda)</strong><em class="scene-quote">${sc.audio}</em></span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderInternal360Demo() {
+      const points = [
+        {
+          n: '1',
+          env: 'Entrada / Recepção',
+          goal: 'Primeira impressão, acolhimento e conexão visual com a porta de entrada.'
+        },
+        {
+          n: '2',
+          env: 'Salão Principal / Área Central',
+          goal: 'Mostrar amplitude, iluminação, organização e capacidade de atendimento.'
+        },
+        {
+          n: '3',
+          env: 'Exposição de Produtos / Atendimento',
+          goal: 'Destacar vitrines, prateleiras, equipamentos ou estrutura técnica.'
+        },
+        {
+          n: '4',
+          env: 'Ambiente Diferencial / Especializado',
+          goal: 'Sala VIP, consultório, área de experiência, estoque organizado ou espaço kids.'
+        },
+        {
+          n: '5',
+          env: 'Área Complementar / Bastidores Nobres',
+          goal: 'Copa/café para clientes, lounge de espera ou segundo pavimento.'
+        }
+      ];
+
+      return `
+        <div class="video-scripts-box">
+          <div class="viewer-360-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div class="video-example-title" style="margin-bottom:4px;">Exemplo Real no Google Maps</div>
+              <div style="font-size:0.8rem;color:#cbd8f7;">Veja na prática uma foto 360° interna já publicada no perfil de um cliente:</div>
+            </div>
+            <a class="demo-external-btn" href="https://maps.app.goo.gl/CMXav3jrkyrzHhuz6" target="_blank" rel="noopener">
+              ↗ Abrir Foto 360° Interna no Google
+            </a>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">1. Como aparece para o cliente no Google</div>
+            <div class="scene-list">
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Carrossel e aba dedicada</strong>Na ficha da empresa (Pesquisa Google e Google Maps), as 5 panorâmicas ficam reunidas na seção "Street View e 360°" e intercaladas na galeria principal com o ícone circular de rotação.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Experiência de "caminhada" (quando conectadas)</strong>Se publicadas via software conectado à Street View Publish API (como Pano2VR ou GoThru) e posicionadas a cerca de 1 a 3 metros entre si, o visitante vê setas direcionais no chão e consegue "andar" da recepção até corredores, salas ou vitrines sem sair do Maps.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Galeria navegável (quando avulsas)</strong>Se enviadas diretamente pelo painel do Maps, cada uma das 5 fotos abre em tela cheia interativa (360° × 180°), permitindo alternar entre os ambientes pela faixa de miniaturas inferior.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">2. Roteiro ideal de 5 pontos internos</div>
+            <div class="video-example-meta">Distribuição estratégica seguindo a jornada natural do cliente:</div>
+            <div class="photos-roadmap-box">
+              ${points.map(pt => `
+                <div class="photo-step-card">
+                  <div class="photo-step-num">${pt.n}</div>
+                  <div>
+                    <div class="photo-step-title">${pt.env}</div>
+                    <div class="photo-step-cols" style="grid-template-columns: 1fr;">
+                      <span><strong>Objetivo Comercial</strong>${pt.goal}</span>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="photos-ai-banner">
+            <strong>3. Impactos práticos no Perfil da Empresa:</strong><br>
+            • <strong>Aumento no tempo de permanência:</strong> Usuários que interagem com imagens 360° passam mais tempo na ficha, enviando sinais positivos de relevância e engajamento ao algoritmo local do Google.<br>
+            • <strong>Redução de objeções e dúvidas:</strong> O cliente visualiza acessibilidade, limpeza, tamanho do espaço e nível de estrutura antes de ligar, pedir orçamento ou traçar rota.
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExternal360Demo() {
+      const tiers = [
+        {
+          n: '1',
+          qty: '1 Foto Externa',
+          pos: 'Calçada centralizada frente à fachada (distância de 3 a 5 m da entrada)',
+          shows: 'Visão completa da fachada, letreiro, largura da frente da loja, calçada e acesso principal.'
+        },
+        {
+          n: '2',
+          qty: '2 Fotos Externas',
+          pos: 'Ponto 1: Meio-fio / vista ampla da rua • Ponto 2: Porta de entrada / recuo frontal',
+          shows: 'Permite visualizar o contexto da rua/estacionamento no primeiro clique e aproximar-se da entrada no segundo.'
+        },
+        {
+          n: '3',
+          qty: '3 Fotos Externas',
+          pos: 'Ponto 1: Acesso ao estacionamento ou esquina • Ponto 2: Frente central da fachada • Ponto 3: Hall externo / transição para a porta',
+          shows: 'Cria um trajeto completo de chegada, mostrando vagas, fachada inteira, área externa (deck, jardim ou pátio) e entrada.'
+        }
+      ];
+
+      return `
+        <div class="video-scripts-box">
+          <div class="viewer-360-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div class="video-example-title" style="margin-bottom:4px;">Exemplo Real no Google Maps</div>
+              <div style="font-size:0.8rem;color:#cbd8f7;">Veja na prática uma foto 360° externa já publicada no perfil de um cliente:</div>
+            </div>
+            <a class="demo-external-btn" href="https://maps.app.goo.gl/8juciUGcXRk4RSth8" target="_blank" rel="noopener">
+              ↗ Abrir Foto 360° Externa no Google
+            </a>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">1. O que muda na experiência do cliente no Google</div>
+            <div class="scene-list">
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Substituição visual da fachada antiga</strong>Quando o carro do Google passou há anos (ou havia um caminhão na frente, obra ou placa antiga), a foto padrão "Ver por fora" prejudica a credibilidade. Com capturas externas próprias, o cliente vê a fachada real, limpa e atualizada.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Segurança logística antes de sair de casa</strong>Em 360° na área externa, o visitante gira a câmera e identifica onde estacionar, se há vagas na frente, movimentação da rua, pontos de referência vizinhos e acessibilidade.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Ponte de conexão para o interior</strong>Quando há mais de uma foto externa conectada via software homologado (Pano2VR ou GoThru), o usuário vê setas na calçada e consegue "caminhar" do estacionamento ou rua direto para a porta de entrada.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">2. Como distribuir estrategicamente de 1 a 3 fotos 360° externas</div>
+            <div class="photos-roadmap-box" style="margin-top:8px;">
+              ${tiers.map(t => `
+                <div class="photo-step-card">
+                  <div class="photo-step-num">${t.n}</div>
+                  <div>
+                    <div class="photo-step-title">${t.qty}</div>
+                    <div class="photo-step-cols">
+                      <span><strong>Posicionamento Recomendado</strong>${t.pos}</span>
+                      <span><strong>O que demonstra ao cliente</strong>${t.shows}</span>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="photos-ai-banner">
+            <strong>3. Benefícios comerciais diretos:</strong><br>
+            • <strong>Redução de desistências na chegada:</strong> Em galerias, esquinas movimentadas, rodovias ou ruas com pouco recuo, saber onde parar e qual porta entrar evita que o cliente passe direto.<br>
+            • <strong>Valorização imediata pós-reforma:</strong> Atualiza a marca no Google Maps sem depender do cronograma imprevisível do carro do Google.<br>
+            • <strong>Ativo multiuso:</strong> Além da aba Street View e 360°, gera link direto e código &lt;iframe&gt; para enviar por WhatsApp ou incorporar no site.
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFakeDroneDemo() {
+      return `
+        <div class="video-scripts-box">
+          <div class="viewer-360-card">
+            <div class="video-example-title" style="margin-bottom:8px;">Exemplo Real — Efeito Fake Drone em Vídeo</div>
+            <div class="demo-media-frame" style="margin-bottom:0;">
+              <video controls playsinline preload="metadata" style="width:100%;max-height:420px;display:block;background:#000;">
+                <source src="assets/videos/fake-drone.mp4" type="video/mp4">
+                Seu navegador não suporta a reprodução de vídeo HTML5.
+              </video>
+            </div>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">1. O que o cliente vê no Google Maps</div>
+            <div class="scene-list">
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Perspectiva elevada de "sobrevoo"</strong>Ao abrir a foto 360° na ficha da empresa (aba Street View e 360°), o usuário tem uma visão panorâmica acima da altura dos carros e pedestres, enxergando toda a fachada, o telhado, o estacionamento, o fluxo da avenida e os pontos de referência ao redor.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Imersão sem hastes visíveis</strong>Como a câmera 360° apaga automaticamente o bastão na costura da imagem, a esfera parece literalmente flutuar no ar em frente ou dentro do imóvel.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Conexão com o nível do solo</strong>Quando publicada via software conectado à Street View Publish API (como Pano2VR ou GoThru), a esfera aérea pode ser interligada às fotos externas de calçada e às internas, permitindo que o visitante "desça" do ângulo elevado direto para a porta de entrada.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">2. Aplicações práticas para estabelecimentos comerciais</div>
+            <div class="scene-list">
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Fachadas amplas, esquinas e galpões</strong>Permite enquadrar o prédio inteiro de ponta a ponta sem distorções extremas de proximidade e sem que carros estacionados bloqueiem a visão da frente.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Áreas com restrição de drone</strong>Ideal para comércios próximos a aeroportos, hospitais, zonas militares, redes de alta tensão ou centros urbanos densos onde voar drone é proibido ou arriscado.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Ambientes internos de pé-direito alto</strong>Lojas de departamentos, concessionárias, academias, restaurantes amplos e centros logísticos ganham uma visão geral de todo o layout interno em um único clique.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Reels e vídeos de divulgação (subproduto)</strong>A partir do mesmo arquivo 360° elevado, é possível exportar vídeos curtos com movimento de câmera (efeito tiny planet ou mergulho aéreo simulado) para postar nas atualizações do Perfil da Empresa e redes sociais.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDroneAerialDemo() {
+      const script25s = [
+        {
+          part: 'Abertura',
+          time: '0s – 8s',
+          move: 'Reveal / Subida revelando a fachada (partindo próximo ao letreiro e ganhando altura)',
+          goal: 'Identificar imediatamente o nome e a frente do estabelecimento.'
+        },
+        {
+          part: 'Desenvolvimento',
+          time: '8s – 18s',
+          move: 'Órbita suave (POI) ou voo lateral mostrando o terreno/estacionamento',
+          goal: 'Demonstrar amplitude, vagas, docas ou áreas externas de lazer.'
+        },
+        {
+          part: 'Fechamento',
+          time: '18s – 25s',
+          move: 'Afastamento (Pull-back / Dronie) enquadrando a avenida ou ponto de referência',
+          goal: 'Mostrar como chegar e situar o imóvel no mapa da região.'
+        }
+      ];
+
+      return `
+        <div class="video-scripts-box">
+          <div class="viewer-360-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div class="video-example-title" style="margin-bottom:4px;">Exemplo Real Publicado no Google Maps</div>
+              <div style="font-size:0.8rem;color:#cbd8f7;">Assista na prática a um vídeo aéreo com drone publicado direto na ficha de um cliente:</div>
+            </div>
+            <a class="demo-external-btn" href="https://maps.app.goo.gl/MiT4U4fCyky4uLbi6" target="_blank" rel="noopener">
+              ↗ Abrir Vídeo Aéreo no Google
+            </a>
+          </div>
+
+          <div class="photos-ai-banner">
+            <strong>1. Especificações técnicas obrigatórias do Google:</strong> Se o arquivo bruto do drone for enviado sem tratamento, o upload falha ou trava. Tratamos e exportamos no padrão exato:
+            <div class="video-specs-pills">
+              <span class="spec-pill">⏱️ Até 30s (ideal 15–28s)</span>
+              <span class="spec-pill">📦 Máximo 75 MB</span>
+              <span class="spec-pill">🎥 Mín. 720p (rec. 1080p MP4)</span>
+              <span class="spec-pill">📐 16:9 (Desktop) ou 9:16 (Mobile)</span>
+            </div>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">2. O que o cliente vê na prática (Experiência no Google)</div>
+            <div class="scene-list">
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Destaque na galeria e nas atualizações</strong>O vídeo aparece na aba "Vídeos" e intercalado na galeria principal (Pesquisa Google e Maps) com reprodução automática silenciosa na pré-visualização, destacando-se frente a concorrentes que só têm fotos.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Contextualização geográfica</strong>Em poucos segundos, quem busca pelo comércio enxerga a fachada, o pátio, a proximidade com rodovias, avenidas principais, praias ou pontos de referência conhecidos da cidade.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Prova de estrutura real</strong>Para galpões logísticos, hotéis, pousadas, restaurantes amplos, concessionárias, clínicas com estacionamento próprio e comércios de esquina, o sobrevoo elimina dúvidas sobre capacidade e localização.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">3. Roteiro ideal de 25 segundos para vídeo aéreo no Google</div>
+            <div class="video-example-meta">Como o limite público é de 30 segundos, a edição vai direto ao ponto sem vinhetas longas:</div>
+            <div class="scene-list">
+              ${script25s.map(sc => `
+                <div class="scene-row">
+                  <div class="scene-time">${sc.time}</div>
+                  <div class="scene-details">
+                    <span><strong>${sc.part} • Movimento Recomendado</strong>${sc.move}</span>
+                    <span><strong>Objetivo Visual</strong>${sc.goal}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="photos-ai-banner">
+            <strong>4. Boas práticas de publicação e conformidade:</strong><br>
+            • <strong>Sem poluição gráfica:</strong> Evitamos textos grandes, preços, telefones ou marcas d'água invasivas para garantir aprovação na moderação automatizada do Google.<br>
+            • <strong>Tempo de aprovação:</strong> Após o envio pelo painel do Perfil da Empresa, o vídeo passa por análise e leva de 24 a 48 horas para ficar ativo publicamente.<br>
+            • <strong>Reaproveitamento estratégico:</strong> Além da galeria principal, o clipe pode ir para Atualizações (Postagens) com botão de ação e ser reutilizado em Reels, anúncios locais e site institucional.
+          </div>
+        </div>
+      `;
+    }
+
+    function renderInstitutionalVideoDemo() {
+      const blocks = [
+        {
+          title: '1. Identidade e Local',
+          time: '0s – 8s',
+          scenes: 'Fachada externa iluminada, letreiro nítido e movimento de entrada (gimbal ou drone baixo).',
+          goal: 'Situar o cliente imediatamente e reforçar a marca.'
+        },
+        {
+          title: '2. Estrutura e Ambiente',
+          time: '8s – 18s',
+          scenes: 'Planos abertos e médios do salão, vitrines, salas de atendimento ou linha de produção organizados.',
+          goal: 'Demonstrar limpeza, amplitude, tecnologia e capacidade de entrega.'
+        },
+        {
+          title: '3. Fator Humano',
+          time: '18s – 30s',
+          scenes: 'Equipe uniformizada sorrindo, preparando produtos, operando equipamentos ou atendendo clientes.',
+          goal: 'Gerar confiança, proximidade e prova social de atendimento real.'
+        },
+        {
+          title: '4. Diferencial e Encerramento',
+          time: '30s – 40s',
+          scenes: 'Detalhe do produto final/entrega + plano aberto final de acolhimento (sem textos poluídos na tela).',
+          goal: 'Consolidar o posicionamento e incentivar a visita presencial.'
+        }
+      ];
+
+      return `
+        <div class="video-scripts-box">
+          <div class="viewer-360-card">
+            <div class="video-example-title" style="margin-bottom:8px;">Exemplo Real — Vídeo Institucional 40 Segundos</div>
+            <div class="demo-media-frame" style="margin-bottom:0;">
+              <video controls playsinline preload="metadata" style="width:100%;max-height:420px;display:block;background:#000;">
+                <source src="assets/videos/video-institucional.mp4" type="video/mp4">
+                Seu navegador não suporta a reprodução de vídeo HTML5.
+              </video>
+            </div>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">1. Como funciona a publicação de 40 segundos no Google</div>
+            <div class="scene-list">
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Diretriz oficial vs. limite técnico</strong>A documentação oficial do Perfil da Empresa estabelece até 30 segundos, máx. 75 MB e mín. 720p. Na prática, arquivos de 40 segundos são aceitos quando rigorosamente comprimidos bem abaixo de 75 MB (ex: MP4 1080p ou 720p com 6 a 10 Mbps).</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Alternativa 100% à prova de bloqueio</strong>Caso o sistema recuse ou corte aos 30s na ficha, entregamos 1 versão completa de 40 segundos (para site, WhatsApp, Instagram Reels e YouTube) + 1 corte otimizado de 28 a 30s (ou 2 clipes de 20s) para a galeria oficial do Google.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">2. Estrutura narrativa de um vídeo institucional de 40 segundos</div>
+            <div class="video-example-meta">Em 40 segundos, o vídeo sai do registro técnico e passa a gerar conexão humana e autoridade comercial:</div>
+            <div class="scene-list">
+              ${blocks.map(b => `
+                <div class="scene-row">
+                  <div class="scene-time">${b.time}</div>
+                  <div class="scene-details">
+                    <span><strong>${b.title} • Cenas e Movimentos</strong>${b.scenes}</span>
+                    <span><strong>Objetivo Comercial</strong>${b.goal}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="photos-ai-banner">
+            <strong>3. O que o cliente percebe ao assistir no Google:</strong><br>
+            • <strong>Humanização antes do contato:</strong> Ver o rosto dos profissionais e a dinâmica real reduz a desconfiança muito mais do que fotos vazias.<br>
+            • <strong>Percepção de empresa consolidada:</strong> Vídeo estabilizado, boa iluminação e cortes dinâmicos diferenciam imediatamente o negócio da concorrência local.<br>
+            • <strong>Conformidade com a moderação:</strong> Sem banners promocionais, preços ou telefones piscando na tela — o foco é a experiência real do espaço.
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHostingAnnualDemo() {
+      const resources = [
+        {
+          n: '1',
+          title: 'Tour Virtual Personalizado (White-Label)',
+          why: 'O Google Maps não permite colocar logotipo, menu de ambientes, música ambiente, planta baixa clicável ou botões de WhatsApp dentro do 360°.',
+          benefit: 'Experiência exclusiva com a marca do cliente para incorporar no site e enviar em apresentações comerciais.'
+        },
+        {
+          n: '2',
+          title: 'Site Institucional / Landing Page + Domínio',
+          why: 'O Google não hospeda mais sites gratuitos de perfis comerciais; a página vinculada ao botão Website exige servidor web e certificado SSL (https://).',
+          benefit: 'Garante velocidade de carregamento, segurança, e-mails profissionais e controle total de conversão.'
+        },
+        {
+          n: '3',
+          title: 'Plataforma de Publicação e Sincronização API',
+          why: 'Softwares conectados à Street View Publish API (como Pano2VR Cloud, GoThru ou MeuPasseioVirtual) mantêm os links externos e o backup das esferas na nuvem.',
+          benefit: 'Preserva os arquivos originais em alta resolução e facilita atualizações futuras caso o comércio faça reformas.'
+        },
+        {
+          n: '4',
+          title: 'Gestão e Manutenção Anual do Perfil',
+          why: 'Monitoramento contínuo contra edições indevidas de terceiros, resposta a avaliações e publicação recorrente de atualizações/vídeos.',
+          benefit: 'Mantém a ficha blindada, ativa e com alta relevância nas buscas locais durante os 12 meses.'
+        }
+      ];
+
+      return `
+        <div class="video-scripts-box">
+          <div class="video-example-card">
+            <div class="video-example-title">Recursos com Infraestrutura Própria (Plano Anual)</div>
+            <div class="photos-roadmap-box" style="margin-top:8px;">
+              ${resources.map(r => `
+                <div class="photo-step-card">
+                  <div class="photo-step-num">${r.n}</div>
+                  <div>
+                    <div class="photo-step-title">${r.title}</div>
+                    <div class="photo-step-cols">
+                      <span><strong>Por que exige hospedagem própria?</strong>${r.why}</span>
+                      <span><strong>Benefício direto para o estabelecimento</strong>${r.benefit}</span>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="photos-ai-banner">
+            <strong>Transparência e Garantia de Estabilidade Digital:</strong><br>
+            • <strong>Investimento único no Google Maps:</strong> Para o Google Maps, você investe apenas na produção (captação e publicação) e não paga aluguel ao Google para o tour 360° e as fotos continuarem no ar.<br>
+            • <strong>Previsibilidade e suporte no plano anual:</strong> A hospedagem anual garante a estabilidade digital — cobrindo servidor da Landing Page/Site com SSL, Tour Personalizado com botões de venda, backup seguro de todo o material produzido e suporte técnico para atualizações ao longo do ano.
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWebsiteDemo() {
+      const siteUrl = 'https://clean-car-lavajato.vercel.app/';
+      const comparisons = [
+        {
+          crit: 'Objetivo principal',
+          inst: 'Autoridade de marca, múltiplos serviços, história, blog e catálogo completo.',
+          lp: 'Conversão rápida de um serviço específico, campanha local ou agendamento imediato.'
+        },
+        {
+          crit: 'Melhor indicação',
+          inst: 'Clínicas multidisciplinares, indústrias, galpões, escritórios, hotéis e lojas com grande mix.',
+          lp: 'Prestadores de serviço, comércios de bairro, promoções sazonais ou empresas sem site.'
+        },
+        {
+          crit: 'Velocidade de entrega',
+          inst: 'Maior estrutura (várias páginas, menus e SEO aprofundado).',
+          lp: 'Alta agilidade (estrutura enxuta, direta ao ponto e focada no celular).'
+        },
+        {
+          crit: 'Impacto no Google',
+          inst: 'Excelente para ranquear por diversas palavras-chave e categorias secundárias.',
+          lp: 'Excelente para transformar cliques do botão Website em mensagens ou ligações.'
+        }
+      ];
+
+      return `
+        <div class="video-scripts-box">
+          <div class="viewer-360-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div class="video-example-title" style="margin-bottom:4px;">Exemplo Real ao Vivo</div>
+              <div style="font-size:0.8rem;color:#cbd8f7;">Navegue por um projeto real desenvolvido para conversão no Google e WhatsApp:</div>
+            </div>
+            <a class="demo-external-btn" href="${siteUrl}" target="_blank" rel="noopener">
+              ↗ Abrir Site Modelo ao Vivo
+            </a>
+          </div>
+
+          <div class="demo-media-frame" style="margin-bottom:0;">
+            <iframe src="${siteUrl}" title="Demonstração Site Institucional MVB 360" loading="lazy"></iframe>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">1. Como aparece e funciona na prática no Google</div>
+            <div class="scene-list">
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Botão principal "Website" (Site)</strong>Na ficha da empresa (tanto na Pesquisa Google quanto no Google Maps), o link fica em destaque logo nos botões principais ao lado de Rotas e Ligar.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Links de ação direta (Agendamento / Pedido)</strong>Se a página possuir sistema próprio de agendamento ou pedido online concluído nela mesma, é possível cadastrar a URL também nos botões dedicados (Reservar, Agendar ou Fazer pedido).</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Leitura de relevância para SEO Local</strong>O Google cruza as informações do site vinculado (serviços oferecidos, cidade/bairro, telefone e endereço) com os dados do Perfil da Empresa para confirmar a autoridade e aumentar a relevância nas buscas orgânicas locais.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">2. Site Institucional vs. Landing Page: qual escolher?</div>
+            <div class="photos-roadmap-box" style="margin-top:8px;">
+              ${comparisons.map((c, idx) => `
+                <div class="photo-step-card">
+                  <div class="photo-step-num">${idx + 1}</div>
+                  <div>
+                    <div class="photo-step-title">${c.crit}</div>
+                    <div class="photo-step-cols">
+                      <span><strong>Site Institucional</strong>${c.inst}</span>
+                      <span><strong>Landing Page (Página Única)</strong>${c.lp}</span>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProPhotosDemo() {
+      const photos10 = [
+        { n: '1', theme: 'Fachada Principal (Ângulo aberto)', goal: 'Identificação imediata na rua, letreiro nítido, entrada e recuo frontal.' },
+        { n: '2', theme: 'Fachada Lateral / Acesso e Estacionamento', goal: 'Mostrar facilidade de chegada, vagas e referência com a via.' },
+        { n: '3', theme: 'Recepção / Balcão de Atendimento', goal: 'Primeira impressão interna, limpeza, iluminação e acolhimento.' },
+        { n: '4', theme: 'Salão Principal / Ambiente Geral', goal: 'Demonstrar amplitude, layout organizado e capacidade do espaço.' },
+        { n: '5', theme: 'Sala de Atendimento / Área Técnica', goal: 'Mostrar estrutura especializada, equipamentos ou conforto reservado.' },
+        { n: '6', theme: 'Exposição de Produtos / Vitrine / Portfólio', goal: 'Destacar os itens ou soluções mais procurados com iluminação uniforme.' },
+        { n: '7', theme: 'Detalhe de Produto / Serviço em Execução', goal: 'Plano fechado (close) valorizando acabamento, qualidade ou matéria-prima.' },
+        { n: '8', theme: 'Profissional em Ação ("No trabalho")', goal: 'Registrar o atendimento real ou operação técnica para gerar autoridade.' },
+        { n: '9', theme: 'Retrato da Equipe / Liderança', goal: 'Humanizar a marca, gerar empatia e transmitir segurança antes do contato.' },
+        { n: '10', theme: 'Ambiente Diferencial / Área de Conveniência', goal: 'Espaço café, sala de espera, área externa ou detalhe arquitetônico marcante.' }
+      ];
+
+      return `
+        <div class="video-scripts-box">
+          <div class="video-example-card">
+            <div class="video-example-title">1. Como o Google organiza e exibe as 10 fotos</div>
+            <div class="scene-list">
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Categorias específicas do perfil</strong>O Google classifica as imagens em frentes estratégicas — Parte externa, Parte interna, No trabalho (equipe atuando), Equipe e Produtos/Serviços — recomendando pelo menos 3 boas fotos em cada frente relevante.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Alimentação do algoritmo visual (Google Lens / IA)</strong>Fotos nítidas de ambientes, equipamentos, produtos e equipe ajudam a visão computacional do Google a confirmar o que o negócio oferece, reforçando a relevância local.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Carrossel de destaque</strong>Na ficha do Maps, o Google prioriza automaticamente na capa e nas primeiras posições as fotos com maior nitidez, boa iluminação, proporção adequada e maior taxa de cliques.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">2. Roteiro ideal de 10 fotos profissionais</div>
+            <div class="video-example-meta">Distribuição estratégica cobrindo ambiente, estrutura, produtos e pessoas:</div>
+            <div class="photos-roadmap-box">
+              ${photos10.map(p => `
+                <div class="photo-step-card">
+                  <div class="photo-step-num">${p.n}</div>
+                  <div>
+                    <div class="photo-step-title">${p.theme}</div>
+                    <div class="photo-step-cols" style="grid-template-columns: 1fr;">
+                      <span><strong>Objetivo Comercial</strong>${p.goal}</span>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="photos-ai-banner">
+            <strong>3. Especificações técnicas obrigatórias do Google:</strong>
+            <div class="video-specs-pills" style="margin-bottom:10px;">
+              <span class="spec-pill">🖼️ JPG ou PNG (10 KB a 5 MB)</span>
+              <span class="spec-pill">📐 Mín. 250×250 • Rec. 720×720+ (1:1 / 16:9)</span>
+              <span class="spec-pill">⏱️ Revisão: 24h a 48h</span>
+            </div>
+            • <strong>Autenticidade:</strong> Imagens nítidas, bem iluminadas e fiéis à realidade — sem excesso de filtros, montagens pesadas, marcas d'água grandes ou textos promocionais sobre a foto.
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVideo360Demo() {
+      return `
+        <div class="video-scripts-box">
+          <div class="viewer-360-card">
+            <div class="video-example-title" style="margin-bottom:8px;">Exemplo Real — Vídeo Interativo com 360°</div>
+            <div class="demo-media-frame" style="margin-bottom:0;">
+              <video controls playsinline preload="metadata" style="width:100%;max-height:420px;display:block;background:#000;">
+                <source src="assets/videos/video-interativo-360.mp4" type="video/mp4">
+                Seu navegador não suporta a reprodução de vídeo HTML5.
+              </video>
+            </div>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">1. Via YouTube 360° + Perfil da Empresa (Estratégia Mais Eficiente)</div>
+            <div class="video-example-meta">O YouTube (do próprio Google) suporta nativamente vídeos esféricos em 360° com controle de giro pelo mouse ou giroscópio do celular:</div>
+            <div class="scene-list">
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Exportação com metadados</strong>Vídeo equirretangular (2:1, 4K ou 5.7K em MP4) com tag de metadados esféricos ativada (Insta360 Studio ou Spatial Media Metadata Injector).</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Publicação no YouTube</strong>Subido no canal da empresa (Público ou Não listado), ativando o ícone de navegação 360° nativo no player.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Demonstração na ficha do Google</strong>Vinculamos o link do vídeo 360° (ou da página onde está incorporado) em uma Atualização (Postagem) no Perfil da Empresa com botão "Saiba mais", além de envio direto por WhatsApp.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">2. Via Google Street View Studio (Área Externa / Rua)</div>
+            <div class="scene-list">
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Mapeamento da via de acesso ou fachada</strong>O Google Street View Studio aceita vídeos 360° gravados ao ar livre com trilha de GPS sincronizada (mínimo de 2 minutos contínuos), criando a linha azul navegável no Google Maps em ~48 horas. <em>Restrição: exige sinal de GPS contínuo a céu aberto (não funciona em ambientes internos).</em></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">3. Simulação de Vídeo Interativo no Maps (Tour 360° + Vídeo 2D Reenquadrado)</div>
+            <div class="photos-roadmap-box" style="margin-top:8px;">
+              <div class="photo-step-card">
+                <div class="photo-step-num">A</div>
+                <div>
+                  <div class="photo-step-title">Tour Virtual 360° Conectado</div>
+                  <div class="photo-step-cols">
+                    <span><strong>Como Funciona na Prática</strong>Conjunto de fotos 360° interligadas via Street View Publish API (Pano2VR / GoThru).</span>
+                    <span><strong>Papel na Demonstração</strong>O visitante clica nas setas e "caminha" pelo estabelecimento controlando a câmera livremente.</span>
+                  </div>
+                </div>
+              </div>
+              <div class="photo-step-card">
+                <div class="photo-step-num">B</div>
+                <div>
+                  <div class="photo-step-title">Vídeo 2D Reenquadrado (Keyframes)</div>
+                  <div class="photo-step-cols">
+                    <span><strong>Como Funciona na Prática</strong>Extração de vídeo dinâmico de até 30s a partir da gravação 360° (movimentos suaves ou tiny planet).</span>
+                    <span><strong>Papel na Demonstração</strong>Roda automaticamente na galeria de vídeos do Perfil da Empresa, chamando atenção na busca.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="photos-ai-banner">
+            <strong>Valor comercial para o seu negócio:</strong><br>
+            • <strong>Diferenciação imediata:</strong> O cliente faz uma "visita guiada" em movimento (via YouTube 360° ou Tour Virtual no Maps) antes mesmo de sair de casa.<br>
+            • <strong>Duplo aproveitamento da mesma gravação:</strong> Com uma única captura caminhando com a câmera 360°, entregamos o vídeo interativo 360° (YouTube, site e WhatsApp) e os cortes em vídeo 2D para a ficha do Google e redes sociais.
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTour360Demo() {
+      const tourUrl = 'https://mvb360.github.io/barracoes_ipa_lages/';
+      return `
+        <div class="video-scripts-box">
+          <div class="viewer-360-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div class="video-example-title" style="margin-bottom:4px;">Exemplo Real — Tour Virtual 360° Ao Vivo</div>
+              <div style="font-size:0.8rem;color:#cbd8f7;">Clique nos pontos e arraste para navegar por dentro do espaço:</div>
+            </div>
+            <a class="demo-external-btn" href="${tourUrl}" target="_blank" rel="noopener">
+              ↗ Abrir Tour em Tela Cheia
+            </a>
+          </div>
+
+          <div class="demo-media-frame" style="margin-bottom:0;">
+            <iframe src="${tourUrl}" title="Tour Virtual Interativo MVB 360" allowfullscreen loading="lazy" style="height:400px;"></iframe>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">Como o Tour Virtual Interativo potencializa seu negócio</div>
+            <div class="scene-list">
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Tour Virtual 360° Conectado no Google Maps</strong>Conjunto de fotos 360° interligadas via Street View Publish API (Pano2VR / GoThru). O visitante clica nas setas e "caminha" pelo estabelecimento controlando a câmera livremente.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Link exclusivo para Site, WhatsApp e Redes Sociais</strong>Além do Google Maps, o Tour Virtual gera um endereço próprio (como este exemplo acima) com logotipo, menu de ambientes e botões interativos para enviar por WhatsApp ou incorporar no site.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Duplo aproveitamento com Vídeo 2D e YouTube 360°</strong>Da mesma captação é possível extrair cortes em vídeo 2D de até 30s (keyframes/tiny planet) para a galeria de vídeos do Google e redes sociais, além de experiências 360° para o YouTube e Postagens no Perfil.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAiVideos8sDemo() {
+      const clips = [
+        { n: '01', scene: 'Fachada Principal', move: 'Push-in (aproximação suave) com reflexo de luz dourada no letreiro.', goal: 'Destacar a identidade visual e facilitar o reconhecimento na rua.' },
+        { n: '02', scene: 'Abertura das Portas / Entrada', move: 'Movimento lento entrando pela porta principal com iluminação acolhedora.', goal: 'Criar convite visual imediato para o cliente entrar.' },
+        { n: '03', scene: 'Visão Ampla do Ambiente Interno', move: 'Pan lateral cinematográfico mostrando amplitude e organização do salão.', goal: 'Transmitir conforto, limpeza e porte do estabelecimento.' },
+        { n: '04', scene: 'Produto Carro-Chefe (Close-up)', move: 'Órbita curta (15°) ao redor do produto principal com destaque de textura/brilho.', goal: 'Despertar desejo imediato pelo principal item vendido.' },
+        { n: '05', scene: 'Serviço / Processo em Destaque', move: 'Animação sutil de ação (ex.: vapor subindo, ferramenta operando, preparo).', goal: 'Provar qualidade técnica e frescor/cuidado na entrega.' },
+        { n: '06', scene: 'Vitrine / Prateleiras / Portfólio', move: 'Deslocamento suave (tracking shot) acompanhando a variedade de itens.', goal: 'Mostrar diversidade de estoque e soluções disponíveis.' },
+        { n: '07', scene: 'Espaço Diferencial / Experiência', move: 'Movimento ascendente leve revelando sala VIP, lounge, área externa ou café.', goal: 'Valorizar o conforto e os diferenciais frente aos concorrentes.' },
+        { n: '08', scene: 'Detalhe de Acabamento / Marca', move: 'Zoom lento focado na logomarca interna, embalagem ou selo de qualidade.', goal: 'Reforçar autoridade, padrão de acabamento e confiança.' },
+        { n: '09', scene: 'Fachada Noturna / Iluminação', move: 'Transição suave de luz do entardecer acendendo a iluminação da fachada.', goal: 'Mostrar que o local é seguro, bem iluminado e ativo em horários estendidos.' },
+        { n: '10', scene: 'Convite Final / Vista Geral', move: 'Afastamento suave (pull-back) enquadrando fachada e acesso/estacionamento.', goal: 'Fechar a galeria reforçando facilidade de chegada e localização.' }
+      ];
+
+      return `
+        <div class="video-scripts-box">
+          <div class="viewer-360-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div class="video-example-title" style="margin-bottom:0;">Exemplos Reais — Vídeos de 8s com I.A.</div>
+              <div class="filter-tabs" style="justify-content:flex-end;">
+                <button type="button" class="filter-btn active ai-vid-tab" onclick="selectAiVideo('assets/videos/video-ia-1.mp4', this)">Exemplo 1</button>
+                <button type="button" class="filter-btn ai-vid-tab" onclick="selectAiVideo('assets/videos/video-ia-2.mp4', this)">Exemplo 2</button>
+                <button type="button" class="filter-btn ai-vid-tab" onclick="selectAiVideo('assets/videos/video-ia-3.mp4', this)">Exemplo 3</button>
+              </div>
+            </div>
+            <div class="demo-media-frame" style="margin-bottom:0;">
+              <video id="aiDemoVideoPlayer" controls playsinline preload="metadata" style="width:100%;max-height:420px;display:block;background:#000;">
+                <source src="assets/videos/video-ia-1.mp4" type="video/mp4">
+                Seu navegador não suporta a reprodução de vídeo HTML5.
+              </video>
+            </div>
+          </div>
+
+          <div class="photos-ai-banner">
+            <strong>1. Como os 10 vídeos de 8s funcionam no Google:</strong>
+            <div class="video-specs-pills" style="margin-bottom:10px;">
+              <span class="spec-pill">⏱️ 8s (bem abaixo de 30s)</span>
+              <span class="spec-pill">📦 5 MB a 15 MB (máx. 75 MB)</span>
+              <span class="spec-pill">🔁 Loop automático na busca</span>
+              <span class="spec-pill">📅 2 a 3 posts/semana (perfil ativo)</span>
+            </div>
+            Como têm apenas 8 segundos, o ciclo completo acontece antes mesmo de o usuário rolar a tela, prendendo a atenção na Pesquisa Google e no Maps. Publicando 2 a 3 por semana com botões de ação (Ligar, Saiba mais, Reservar), o perfil se mantém constantemente ativo.
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">2. Regra de Ouro do Google para Vídeos com I.A. (Image-to-Video)</div>
+            <div class="scene-list">
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Use fotos reais do local como base</strong>Animamos as próprias fotos profissionais da fachada, produtos e ambiente interno (Google Veo, Kling, Runway ou Luma Dream Machine) com movimentos sutis de câmera, mantendo arquitetura e produtos 100% fiéis à realidade.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Evite alucinações ou cenários inventados</strong>O Google exige que a mídia represente fielmente o estabelecimento real — nunca inventando fachada ou estrutura que não existe no endereço.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Limpeza visual</strong>Sem banners promocionais, preços ou textos grandes ocupando a tela na galeria; o texto comercial vai para a legenda da Postagem no Perfil da Empresa.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">3. Roteiro dos 10 Vídeos de 8 Segundos com I.A.</div>
+            <div class="photos-roadmap-box" style="margin-top:8px;">
+              ${clips.map(c => `
+                <div class="photo-step-card">
+                  <div class="photo-step-num">${c.n}</div>
+                  <div>
+                    <div class="photo-step-title">${c.scene}</div>
+                    <div class="photo-step-cols">
+                      <span><strong>Movimento / Efeito de I.A.</strong>${c.move}</span>
+                      <span><strong>Objetivo Comercial no Google</strong>${c.goal}</span>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEvent360Demo() {
+      const blocks = [
+        {
+          n: '1',
+          time: '0 – 15 min',
+          title: '1. Aquecimento e Fachada',
+          dyn: 'Registro da fachada com fluxo de clientes entrando e equipe recebendo na porta.',
+          mat: 'Panorâmicas externas vivas + vídeos curtos de boas-vindas.'
+        },
+        {
+          n: '2',
+          time: '15 – 40 min',
+          title: '2. Interação no Salão / Atendimento',
+          dyn: 'Capturas 360° em pontos estratégicos com clientes e equipe interagindo (com autorização verbal/visual para redes sociais).',
+          mat: 'Fotos 360° interativas do ambiente em pleno funcionamento + efeitos Tiny Planet.'
+        },
+        {
+          n: '3',
+          time: '40 – 55 min',
+          title: '3. Dinâmica "Desafio 360°" / Bastidores',
+          dyn: 'Clientes e equipe participam de poses criativas ao redor da câmera 360° (brinde, apresentação de prato/produto ou giro 360°).',
+          mat: 'Clipes dinâmicos (Reels/Stories) com giro de câmera e transições.'
+        },
+        {
+          n: '4',
+          time: '55 – 60 min',
+          title: '4. Fechamento e Link Instantâneo',
+          dyn: 'Geração de um link de prévia para o lojista já compartilhar nos grupos e Stories no mesmo dia.',
+          mat: 'Prova imediata de entrega e engajamento orgânico quente.'
+        }
+      ];
+
+      return `
+        <div class="video-scripts-box">
+          <div class="viewer-360-card">
+            <div class="video-example-title" style="text-align:center;margin-bottom:6px;">Exemplo Real — Lente Olho de Peixe 360° (Giro Automático)</div>
+            <div class="fisheye-wrap">
+              <div class="fisheye-lens" id="fisheyeStage" style="background-image: url('assets/360/evento-360-olho-de-peixe.jpg');">
+                <div class="fisheye-glass-overlay"></div>
+              </div>
+              <div class="fisheye-controls">
+                <button type="button" class="viewer-360-spin-btn" id="fisheyeSpinBtn" onclick="toggleFisheyeSpin()">⏸ Pausar Giro</button>
+                <button type="button" class="filter-btn" id="fisheyeModeBtn" onclick="toggleFisheyeMode()">🔄 Ver em Panorâmico</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">1. Como funciona a dinâmica de 1 hora no estabelecimento</div>
+            <div class="scene-list">
+              ${blocks.map(b => `
+                <div class="scene-row">
+                  <div class="scene-time">${b.time}</div>
+                  <div class="scene-details">
+                    <span><strong>${b.title} • Dinâmica Presencial</strong>${b.dyn}</span>
+                    <span><strong>Material Gerado</strong>${b.mat}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="video-example-card">
+            <div class="video-example-title">2. O duplo impacto: Google Maps + Redes Sociais</div>
+            <div class="scene-list">
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>No Perfil da Empresa no Google (Prova Social e Autoridade)</strong><em>Nota de privacidade do Google:</em> Para publicar na ficha oficial do Google Maps, rostos de clientes em panorâmicas 360° são desfocados para cumprir as políticas de privacidade do Street View. As fotos mostram o estabelecimento movimentado e prestigiado (com rostos protegidos) + Atualizações (Postagens) com links interativos.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Efeito Tiny Planet (Pequeno Planeta) nas Redes Sociais</strong>A foto 360° com os clientes ao redor vira uma imagem esférica divertida onde todos aparecem "no topo do mundo", gerando alto índice de compartilhamento e marcações no Instagram, Facebook e WhatsApp.</span>
+                </div>
+              </div>
+              <div class="scene-row" style="grid-template-columns: 1fr;">
+                <div class="scene-details">
+                  <span><strong>Carrossel Panorâmico (Swipe 360°) &amp; Vídeos Reenquadrados (9:16)</strong>Dividir a foto 360° em 3 a 4 lâminas contínuas faz o seguidor deslizar o dedo pelo ambiente cheio; e os cortes verticais (Reframe) entregam movimentos impossíveis para celulares comuns em Reels e Status.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initFisheye360Auto() {
+      const stage = document.getElementById('fisheyeStage');
+      if (!stage) return;
+      if (viewer360SpinTimer) {
+        clearInterval(viewer360SpinTimer);
+        viewer360SpinTimer = null;
+      }
+      viewer360PosX = 0;
+
+      // Inicia girando automaticamente
+      viewer360SpinTimer = setInterval(() => {
+        viewer360PosX -= 1.1;
+        stage.style.backgroundPosition = `${viewer360PosX}px center`;
+      }, 20);
+
+      let dragging = false;
+      let startX = 0;
+      const onDown = (clientX) => {
+        dragging = true;
+        startX = clientX;
+      };
+      const onMove = (clientX) => {
+        if (!dragging) return;
+        const dx = clientX - startX;
+        startX = clientX;
+        viewer360PosX += dx;
+        stage.style.backgroundPosition = `${viewer360PosX}px center`;
+      };
+      const onUp = () => { dragging = false; };
+
+      stage.onmousedown = (e) => onDown(e.clientX);
+      window.addEventListener('mousemove', (e) => onMove(e.clientX));
+      window.addEventListener('mouseup', onUp);
+      stage.ontouchstart = (e) => { if (e.touches[0]) onDown(e.touches[0].clientX); };
+      stage.ontouchmove = (e) => { if (e.touches[0]) onMove(e.touches[0].clientX); };
+      stage.ontouchend = onUp;
+    }
+
+    function toggleFisheyeSpin() {
+      const stage = document.getElementById('fisheyeStage');
+      const btn = document.getElementById('fisheyeSpinBtn');
+      if (!stage || !btn) return;
+      if (viewer360SpinTimer) {
+        clearInterval(viewer360SpinTimer);
+        viewer360SpinTimer = null;
+        btn.textContent = '▶ Girar Automático';
+      } else {
+        viewer360SpinTimer = setInterval(() => {
+          viewer360PosX -= 1.1;
+          stage.style.backgroundPosition = `${viewer360PosX}px center`;
+        }, 20);
+        btn.textContent = '⏸ Pausar Giro';
+      }
+    }
+
+    function toggleFisheyeMode() {
+      const stage = document.getElementById('fisheyeStage');
+      const btn = document.getElementById('fisheyeModeBtn');
+      if (!stage || !btn) return;
+      const isPano = stage.classList.toggle('pano-mode');
+      btn.textContent = isPano ? '🔮 Voltar ao Olho de Peixe' : '🔄 Ver em Panorâmico';
+    }
+
+    function selectAiVideo(src, btn) {
+      const player = document.getElementById('aiDemoVideoPlayer');
+      if (!player) return;
+      document.querySelectorAll('.ai-vid-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      player.src = src;
+      player.load();
+      player.play().catch(() => {});
+    }
+
+    let viewer360PosX = 0;
+    let viewer360SpinTimer = null;
+
+    function init360Viewer() {
+      const stage = document.getElementById('viewer360Stage');
+      if (!stage) return;
+      if (viewer360SpinTimer) {
+        clearInterval(viewer360SpinTimer);
+        viewer360SpinTimer = null;
+      }
+      viewer360PosX = 0;
+      let dragging = false;
+      let startX = 0;
+
+      const onDown = (clientX) => {
+        dragging = true;
+        startX = clientX;
+        if (viewer360SpinTimer) toggle360Spin();
+      };
+      const onMove = (clientX) => {
+        if (!dragging) return;
+        const dx = clientX - startX;
+        startX = clientX;
+        viewer360PosX += dx;
+        stage.style.backgroundPosition = `${viewer360PosX}px center`;
+      };
+      const onUp = () => { dragging = false; };
+
+      stage.onmousedown = (e) => onDown(e.clientX);
+      window.addEventListener('mousemove', (e) => onMove(e.clientX));
+      window.addEventListener('mouseup', onUp);
+
+      stage.ontouchstart = (e) => { if (e.touches[0]) onDown(e.touches[0].clientX); };
+      stage.ontouchmove = (e) => { if (e.touches[0]) onMove(e.touches[0].clientX); };
+      stage.ontouchend = onUp;
+    }
+
+    function select360Photo(idx, src, label, btn) {
+      const stage = document.getElementById('viewer360Stage');
+      const lbl = document.getElementById('viewer360Label');
+      if (!stage) return;
+      stage.style.backgroundImage = `url('${src}')`;
+      viewer360PosX = 0;
+      stage.style.backgroundPosition = '0px center';
+      if (lbl) lbl.textContent = `360° • ${label} (Arraste para girar)`;
+      document.querySelectorAll('.viewer-360-thumb').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function toggle360Spin() {
+      const stage = document.getElementById('viewer360Stage');
+      const btn = document.getElementById('viewer360SpinBtn');
+      if (!stage || !btn) return;
+      if (viewer360SpinTimer) {
+        clearInterval(viewer360SpinTimer);
+        viewer360SpinTimer = null;
+        btn.textContent = '▶ Girar 360°';
+      } else {
+        viewer360SpinTimer = setInterval(() => {
+          viewer360PosX -= 1.2;
+          stage.style.backgroundPosition = `${viewer360PosX}px center`;
+        }, 20);
+        btn.textContent = '⏸ Pausar';
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && activeServiceId) closeModal();
+    });
+
+    renderGrid();
+  </script>
+</body>
+</html>
